@@ -19,6 +19,10 @@ defmodule ASM.Options do
   alias CliSubprocessCore.ModelInput
   alias CliSubprocessCore.ModelRegistry.Selection
 
+  @doc false
+  @spec codex_reasoning_atom(atom() | String.t()) :: atom()
+  defdelegate codex_reasoning_atom(value), to: ASM.Options.Codex, as: :reasoning_atom
+
   @common_keys [
     :provider,
     :permission_mode,

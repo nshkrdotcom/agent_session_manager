@@ -3,6 +3,17 @@ defmodule ASM.Options.Codex do
   Codex exec provider-specific option schema.
   """
 
+  @reasoning_efforts [:none, :minimal, :low, :medium, :high, :xhigh, :max, :ultra, :persistent]
+  @efforts_by_name Map.new(@reasoning_efforts, &{Atom.to_string(&1), &1})
+
+  @doc false
+  @spec reasoning_atom(atom() | String.t()) :: atom()
+  def reasoning_atom(value) when is_atom(value), do: value
+
+  def reasoning_atom(value) when is_binary(value) do
+    Map.get(@efforts_by_name, value |> String.trim() |> String.downcase())
+  end
+
   @spec schema() :: keyword()
   def schema do
     [
@@ -12,7 +23,7 @@ defmodule ASM.Options.Codex do
         type:
           {:or,
            [
-             {:in, [:none, :minimal, :low, :medium, :high, :xhigh, :max, :ultra, :persistent]},
+             {:in, @reasoning_efforts},
              :string,
              nil
            ]},

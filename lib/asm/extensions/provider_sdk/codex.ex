@@ -318,7 +318,8 @@ defmodule ASM.Extensions.ProviderSDK.Codex do
       execution_surface: execution_surface,
       model_payload: model_payload,
       model: model_payload_value(model_payload, :resolved_model),
-      reasoning_effort: reasoning_atom(model_payload_value(model_payload, :reasoning)),
+      reasoning_effort:
+        Options.codex_reasoning_atom(model_payload_value(model_payload, :reasoning)),
       codex_path_override: Keyword.get(finalized, :cli_path)
     ]
     |> drop_nil_values()
@@ -410,24 +411,6 @@ defmodule ASM.Extensions.ProviderSDK.Codex do
        )
        when is_atom(key) do
     Map.get(payload, key)
-  end
-
-  defp reasoning_atom(nil), do: nil
-  defp reasoning_atom(value) when is_atom(value), do: value
-
-  defp reasoning_atom(value) when is_binary(value) do
-    case value |> String.trim() |> String.downcase() do
-      "none" -> :none
-      "minimal" -> :minimal
-      "low" -> :low
-      "medium" -> :medium
-      "high" -> :high
-      "xhigh" -> :xhigh
-      "max" -> :max
-      "ultra" -> :ultra
-      "persistent" -> :persistent
-      _other -> nil
-    end
   end
 
   defp codex_payload_oss?(payload) when is_map(payload) do

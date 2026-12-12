@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.17.9] - 2026-12-11
+
+### Changed
+
+- Require CLI Subprocess Core 0.10.5 for bounded process cleanup and a matching native erlexec helper. Update the optional Codex SDK example to 0.22.2.
+
 ## [0.17.8] - 2026-12-11
 
 ### Added
@@ -1060,6 +1066,7 @@ See `guides/migrating_to_v0.8.md` for migration details.
 - Basic project structure with mix.exs configuration
 - Project logo and assets
 
+[0.17.9]: https://github.com/nshkrdotcom/agent_session_manager/compare/v0.17.8...v0.17.9
 [0.17.8]: https://github.com/nshkrdotcom/agent_session_manager/compare/v0.17.7...v0.17.8
 [0.17.7]: https://github.com/nshkrdotcom/agent_session_manager/compare/v0.17.6...v0.17.7
 [0.17.6]: https://github.com/nshkrdotcom/agent_session_manager/compare/v0.17.5...v0.17.6

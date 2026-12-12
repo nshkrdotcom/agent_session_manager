@@ -423,6 +423,9 @@ defmodule ASM.Extensions.ProviderSDK.Codex do
       "medium" -> :medium
       "high" -> :high
       "xhigh" -> :xhigh
+      "max" -> :max
+      "ultra" -> :ultra
+      "persistent" -> :persistent
       _other -> nil
     end
   end

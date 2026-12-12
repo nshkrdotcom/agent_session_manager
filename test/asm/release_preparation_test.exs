@@ -23,7 +23,7 @@ defmodule ASM.ReleasePreparationTest do
     assert project[:version] == newest
   end
 
-  test "standalone dependencies require the current Claude catalog from Hex" do
+  test "standalone dependencies require the current model catalog from Hex" do
     code =
       """
       Mix.start()
@@ -41,7 +41,7 @@ defmodule ASM.ReleasePreparationTest do
 
     publish_deps = output |> String.trim() |> Base.decode64!() |> :erlang.binary_to_term()
 
-    assert Keyword.fetch!(publish_deps, :cli_subprocess_core) == "~> 0.10.2"
+    assert Keyword.fetch!(publish_deps, :cli_subprocess_core) == "~> 0.10.4"
     refute Keyword.has_key?(publish_deps, :cursor_cli_sdk)
 
     refute inspect(publish_deps) =~ "path:"

@@ -11,7 +11,11 @@ defmodule ASM.Options.Codex do
       reasoning_effort: [
         type:
           {:or,
-           [{:in, [:none, :minimal, :low, :medium, :high, :xhigh, :max, :ultra]}, :string, nil]},
+           [
+             {:in, [:none, :minimal, :low, :medium, :high, :xhigh, :max, :ultra, :persistent]},
+             :string,
+             nil
+           ]},
         default: nil
       ],
       provider_backend: [

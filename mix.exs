@@ -53,7 +53,7 @@ defmodule AgentSessionManager.MixProject do
 
   defp deps do
     [
-      workspace_dep({:cli_subprocess_core, "~> 0.10.2"}),
+      workspace_dep({:cli_subprocess_core, "~> 0.10.4"}),
       {:boundary, "~> 0.12.0", runtime: false},
       {:jason, "~> 1.4.5"},
       {:nimble_options, "~> 1.2.0"},
@@ -62,7 +62,7 @@ defmodule AgentSessionManager.MixProject do
       {:ex_doc, "~> 0.40.5", only: :dev, runtime: false},
       {:credo, "~> 1.7.19", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4.9", only: :dev, runtime: false},
-      {:nimble_ownership, "~> 1.0.2", only: :test},
+      {:nimble_ownership, "~> 1.0.3", only: :test},
       {:stream_data, "~> 1.4.0", only: :test},
       {:mox, "~> 1.3.2", only: :test},
       {:supertester, "~> 0.6.0", only: :test}

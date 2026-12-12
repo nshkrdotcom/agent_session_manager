@@ -44,6 +44,16 @@ defmodule ASM.Extensions.ProviderSDK.CodexTest do
     assert error.provider == :codex
   end
 
+  test "codex_options/2 preserves advanced Astra reasoning from Core" do
+    for effort <- [:max, :ultra, :persistent] do
+      assert {:ok, %Options{reasoning_effort: ^effort}} =
+               CodexExtension.codex_options(
+                 [provider: :codex, model: "gpt-6.3-astra", reasoning_effort: effort],
+                 []
+               )
+    end
+  end
+
   test "codex_options/2 maps ASM config and keeps Codex-native overrides explicit" do
     asm_opts = [
       provider: :codex,

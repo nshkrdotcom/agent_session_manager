@@ -216,7 +216,7 @@ alias Codex, as: CodexSDK
   Codex.connect_app_server(
     [
       provider: :codex,
-      model: "gpt-5.6-sol",
+      model: "gpt-6.3-astra",
       reasoning_effort: :max,
       execution_environment: [permission_mode: :default],
       execution_surface: [
@@ -244,7 +244,7 @@ alias Codex, as: CodexSDK
 
 {:ok, codex_opts} =
   Codex.codex_options(
-    [provider: :codex, model: "gpt-5.6-sol"],
+    [provider: :codex, model: "gpt-6.3-astra"],
     model_personality: :pragmatic
   )
 

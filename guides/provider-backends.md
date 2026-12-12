@@ -220,7 +220,8 @@ Relevant Codex provider fields:
 - `:reasoning_effort`
 
 The shared Codex picker defaults to `gpt-6.2-sol` at medium effort.
-GPT-6.2 Astra defaults to low. Both support CLI reasoning through `:ultra`.
+GPT-6.3 Astra defaults to low and supports `:persistent` for long-running work.
+GPT-6.2 Sol and Astra support reasoning through `:ultra`.
 
 For the current local Ollama path, ASM callers should use:
 

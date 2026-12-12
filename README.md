@@ -55,17 +55,26 @@ Gemini model endpoints; it is not an ASM CLI provider.
 
 ## Install
 
-ASM 0.17.7 requires Elixir 1.19 or later.
+ASM 0.17.8 requires Elixir 1.19 or later.
 
 ```elixir
 def deps do
   [
-    {:agent_session_manager, "~> 0.17.7"}
+    {:agent_session_manager, "~> 0.17.8"}
   ]
 end
 ```
 
 For local workspace development, use the sibling repo as a `path:` dependency.
+
+On Linux, erlexec 2.6.8 can download an incompatible 2.7.0 helper.
+Build from matching source with a C++17 compiler in each build environment.
+
+```sh
+mix deps.get
+REBUILD_ERLEXEC=1 mix deps.compile erlexec --force
+mix compile
+```
 
 That dependency gives you ASM's normalized kernel plus discovery modules for
 the built-in provider SDK extension namespaces. Those namespace modules are
@@ -73,8 +82,9 @@ always present in ASM, but they activate only when the matching optional
 provider SDK dependency is installed.
 
 Add the matching optional provider SDK when you need its SDK lane or native
-extension. These releases resolve alongside ASM 0.17.7 on Core 0.10:
+extension. These releases resolve alongside ASM 0.17.8 on Core 0.10:
 
+- `{:codex_sdk, "~> 0.22.1", optional: true}` for GPT-6.3 Astra and `:persistent` reasoning
 - `{:claude_agent_sdk, "~> 0.21.2", optional: true}` for Claude control-protocol
   helpers and `ASM.Extensions.ProviderSDK.Claude`
 - `{:antigravity_cli_sdk, "~> 0.5.0", optional: true}` for Antigravity SDK
@@ -82,7 +92,7 @@ extension. These releases resolve alongside ASM 0.17.7 on Core 0.10:
   common ASM provider surface and SDK runtime kit; it does not register a
   separate `ASM.Extensions.ProviderSDK.Antigravity` namespace.
 
-The published Codex SDK 0.21.6, Amp SDK 0.9.2, and Cursor CLI SDK 0.4.1
+Amp SDK 0.9.2, and Cursor CLI SDK 0.4.1
 require Core 0.9. Use ASM's core lane for those providers with this release.
 
 Declaring the optional dependency is the only client-side activation step. No
@@ -656,7 +666,7 @@ alias Codex, as: CodexSDK
     [
       provider: :codex,
       cli_path: "/usr/local/bin/codex",
-      model: "gpt-5.6-sol",
+      model: "gpt-6.3-astra",
       reasoning_effort: :max
     ],
     [model_personality: :pragmatic],
@@ -678,7 +688,7 @@ alias Codex, as: CodexSDK
 
 {:ok, codex_opts} =
   Codex.codex_options(
-    [provider: :codex, model: "gpt-5.6-sol"],
+    [provider: :codex, model: "gpt-6.3-astra"],
     model_personality: :pragmatic
   )
 

@@ -1122,7 +1122,7 @@ defmodule ASM.ProviderBackend.SDKTest do
     assert thread_opts.ignore_rules == true
     assert thread_opts.web_search_mode == :disabled
     assert thread_opts.web_search_mode_explicit == true
-    assert thread_opts.skills_enabled == false
+    assert is_nil(thread_opts.skills_enabled)
 
     assert {"skills.include_instructions", false} in thread_opts.config_overrides
     assert {"skills.bundled.enabled", false} in thread_opts.config_overrides

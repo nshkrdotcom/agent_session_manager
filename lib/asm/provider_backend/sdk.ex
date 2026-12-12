@@ -659,7 +659,6 @@ defmodule ASM.ProviderBackend.SDK do
         ignore_user_config: true,
         ignore_rules: true,
         web_search_mode: :disabled,
-        skills_enabled: false,
         config_overrides: [
           {"skills.include_instructions", false},
           {"skills.bundled.enabled", false}

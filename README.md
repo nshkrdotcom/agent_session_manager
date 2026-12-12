@@ -55,12 +55,12 @@ Gemini model endpoints; it is not an ASM CLI provider.
 
 ## Install
 
-ASM 0.17.9 requires Elixir 1.19 or later.
+ASM 0.17.10 requires Elixir 1.19 or later.
 
 ```elixir
 def deps do
   [
-    {:agent_session_manager, "~> 0.17.9"}
+    {:agent_session_manager, "~> 0.17.10"}
   ]
 end
 ```
@@ -82,9 +82,9 @@ always present in ASM, but they activate only when the matching optional
 provider SDK dependency is installed.
 
 Add the matching optional provider SDK when you need its SDK lane or native
-extension. These releases resolve alongside ASM 0.17.9 on Core 0.10:
+extension. These releases resolve alongside ASM 0.17.10 on Core 0.10:
 
-- `{:codex_sdk, "~> 0.22.2", optional: true}` for GPT-6.3 Astra and `:persistent` reasoning
+- `{:codex_sdk, "~> 0.22.3", optional: true}` for GPT-6.3 Astra and `:persistent` reasoning
 - `{:claude_agent_sdk, "~> 0.21.2", optional: true}` for Claude control-protocol
   helpers and `ASM.Extensions.ProviderSDK.Claude`
 - `{:antigravity_cli_sdk, "~> 0.5.0", optional: true}` for Antigravity SDK

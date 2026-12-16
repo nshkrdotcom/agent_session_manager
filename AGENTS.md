@@ -37,8 +37,8 @@
 
 For live provider checks, do not print secret values. Pipe
 `LINEAR_API_KEY` via stdin for Linear examples. GitHub live examples use `gh auth`
-or `GH_TOKEN`/`GITHUB_TOKEN` from the wrapper. Codex SDK examples use the existing
-Codex/OpenAI machine auth through the wrapper. Live provider smoke is not product
+or `GH_TOKEN`/`GITHUB_TOKEN`. Codex SDK examples use configured
+Codex or OpenAI credentials. Live provider smoke is not product
 acceptance unless it runs the product-owned Extravaganza command path.
 
 ## Static analysis

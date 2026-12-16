@@ -35,8 +35,7 @@
 
 ## Live Provider Checks
 
-For live provider checks, use `~/scripts/with_bash_secrets <command>`. It sources
-`~/.bash/bash_secrets` and execs the command. Do not print secret values. Pipe
+For live provider checks, do not print secret values. Pipe
 `LINEAR_API_KEY` via stdin for Linear examples. GitHub live examples use `gh auth`
 or `GH_TOKEN`/`GITHUB_TOKEN` from the wrapper. Codex SDK examples use the existing
 Codex/OpenAI machine auth through the wrapper. Live provider smoke is not product

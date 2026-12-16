@@ -46,6 +46,6 @@ the remaining release-time check; local source verification cannot replace it.
 
 The live SDK exec test using the strict registered default returned
 `SDK_RELEASE_OK`; ASM's Core lane using GPT-6.1 Sol returned `ASM_RELEASE_OK`.
-Both ran through `~/scripts/with_bash_secrets` on 2026-09-29. No credentials
+Both ran with configured credentials on 2026-09-29. No credentials
 are included in the catalog fixture. These checks verify model routing and
 completion, not complete CLI protocol parity or product acceptance.

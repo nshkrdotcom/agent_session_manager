@@ -257,3 +257,6 @@ For the Antigravity Core example, omit `--model` to use the selection in
 `agy`, or select an exact slug from `agy models`. For example,
 `--model gemini-4-argon-medium` pins Argon on accounts that advertise it.
 Gemini 4 Carbon requires an eligible account.
+
+Run `mix run examples/live_antigravity_schema.exs` to verify a real structured
+result through Core. Append `--sdk` with the Antigravity SDK installed.

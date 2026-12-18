@@ -727,6 +727,7 @@ unless Code.ensure_loaded?(AntigravityCliSdk.Options) do
               env: %{},
               sandbox: false,
               dangerously_skip_permissions: false,
+              output_schema: nil,
               conversation: nil,
               continue: false,
               add_dirs: [],

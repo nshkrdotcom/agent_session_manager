@@ -182,12 +182,12 @@ Supported today:
 
 - Claude
 - Codex
+- Antigravity
 
 Not supported today:
 
 - Cursor
 - Amp
-- Antigravity
 
 Unsupported providers fail validation immediately instead of silently ignoring
 the common Ollama knobs.
@@ -250,18 +250,18 @@ Supported today:
 
 - Claude
 - Codex
+- Antigravity
 
 Not supported today:
 
 - Cursor
 - Amp
-- Antigravity
 
-The two supported providers do not agree on how the schema reaches the CLI,
-and that asymmetry is a provider fact rather than an ASM choice:
+Each profile renders the schema for its CLI.
 
 | Provider | `compatibility.wire_form` | CLI flag         | How the schema travels        |
 | -------- | ------------------------- | ---------------- | ----------------------------- |
+| Antigravity | `:inline_json` | `--json-schema` | inline JSON with stream-json output |
 | Claude   | `:inline_json`            | `--json-schema`  | inline JSON on argv           |
 | Codex    | `:file_path`              | `--output-schema` | a temporary file, path on argv |
 
@@ -361,3 +361,7 @@ standing in:
 
 Use `ASM.ProviderFeatures` when you need to present or gate these features in a
 host application before starting a session.
+
+### Live Antigravity check
+
+Run `mix run examples/live_antigravity_schema.exs` for Core. With the Antigravity SDK installed, append `--sdk` to test that backend. Both calls require a signed-in agy CLI and verify the terminal object.

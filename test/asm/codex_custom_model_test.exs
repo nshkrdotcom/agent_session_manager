@@ -26,6 +26,7 @@ defmodule ASM.CodexCustomModelTest do
       end
     end
 
+    @tag :capture_log
     test "allow_unknown_model passes an unregistered Codex model through" do
       assert {:ok, attrs} =
                Options.finalize_provider_opts(:codex,
@@ -92,6 +93,7 @@ defmodule ASM.CodexCustomModelTest do
       end
     end
 
+    @tag :capture_log
     test "retired picker models remain explicit unknown-model passthroughs" do
       assert {:ok, attrs} =
                Options.finalize_provider_opts(:codex,

@@ -11,6 +11,7 @@ defmodule ASM.ClaudeCustomModelTest do
   alias ASM.Options.Claude
 
   describe "finalize_provider_opts/3 model resolution" do
+    @tag :capture_log
     test "allow_unknown_model passes an unregistered Claude model through" do
       assert {:ok, attrs} =
                Options.finalize_provider_opts(:claude,

@@ -595,6 +595,7 @@ defmodule ASM.ProviderBackend.SDK do
       env: kw(config, :env, %{}),
       sandbox: kw(config, :sandbox, false),
       dangerously_skip_permissions: antigravity_skip_permissions?(config),
+      output_schema: kw(config, :output_schema),
       conversation: kw(config, :conversation, continuation_resume_id(config)),
       continue: kw(config, :continue, antigravity_continue?(config)),
       add_dirs: kw(config, :add_dirs, []),

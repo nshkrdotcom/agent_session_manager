@@ -4,7 +4,7 @@ defmodule AgentSessionManager.MixProject do
   use Mix.Project
 
   @app :agent_session_manager
-  @version "0.17.10"
+  @version "0.17.11"
   @source_url "https://github.com/nshkrdotcom/agent_session_manager"
   @homepage_url "https://hex.pm/packages/agent_session_manager"
   @docs_url "https://hexdocs.pm/agent_session_manager"
@@ -53,11 +53,11 @@ defmodule AgentSessionManager.MixProject do
 
   defp deps do
     [
-      workspace_dep({:cli_subprocess_core, "~> 0.10.5"}),
-      {:boundary, "~> 0.12.0", runtime: false},
+      workspace_dep({:cli_subprocess_core, "~> 0.11.0"}),
+      {:boundary, "~> 0.12.1", runtime: false},
       {:jason, "~> 1.4.5"},
       {:nimble_options, "~> 1.2.0"},
-      {:zoi, "~> 0.19.0 or ~> 0.20.0"},
+      {:zoi, "~> 0.19.0 or ~> 0.20.1"},
       {:telemetry, "~> 1.4.3"},
       {:ex_doc, "~> 0.40.5", only: :dev, runtime: false},
       {:credo, "~> 1.7.19", only: [:dev, :test], runtime: false},
@@ -110,7 +110,8 @@ defmodule AgentSessionManager.MixProject do
     [
       name: "agent_session_manager",
       description: description(),
-      files: ~w(lib assets mix.exs README.md CHANGELOG.md LICENSE guides examples/README.md),
+      files:
+        ~w(lib assets mix.exs README.md CHANGELOG.md LICENSE guides examples/README.md examples/live_antigravity_schema.exs),
       licenses: ["MIT"],
       maintainers: ["nshkrdotcom"],
       links: %{

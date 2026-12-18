@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.17.11] - 2026-12-18
+
+- Pass the output schema through the Antigravity SDK backend and support schema results on the Core path.
+
 ## [0.17.10] - 2026-12-11
 
 - Use the two supported Codex skill controls for completion-only sessions. Keep the read-only sandbox and disabled web search.

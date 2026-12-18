@@ -904,7 +904,8 @@ defmodule ASM.ProviderBackend.SDKTest do
         ),
       continuation: %{strategy: :latest},
       provider_opts: [
-        model: "gemini-3-pro",
+        model: "gemini-helium-high",
+        output_schema: %{"type" => "object"},
         allow_unknown_model: true,
         transport_headless_timeout_ms: 8_765
       ],
@@ -922,6 +923,7 @@ defmodule ASM.ProviderBackend.SDKTest do
     assert %AntigravityCliSdk.Options{} = options = Keyword.fetch!(start_opts, :options)
     assert options.transport_headless_timeout_ms == 8_765
     assert options.continue == true
+    assert options.output_schema == %{"type" => "object"}
     assert Keyword.fetch!(start_opts, :prompt) == "hello"
 
     metadata = Keyword.fetch!(start_opts, :metadata)

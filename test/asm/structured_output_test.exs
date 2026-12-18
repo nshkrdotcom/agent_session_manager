@@ -31,8 +31,8 @@ defmodule ASM.StructuredOutputTest do
       assert ProviderFeatures.supports_common_feature?(:codex, :structured_output)
     end
 
-    test "cursor, amp, and antigravity report structured output as unsupported" do
-      for provider <- [:cursor, :amp, :antigravity] do
+    test "cursor and amp report structured output as unsupported" do
+      for provider <- [:cursor, :amp] do
         manifest = ProviderFeatures.common_feature!(provider, :structured_output)
 
         assert manifest.supported? == false
@@ -49,6 +49,18 @@ defmodule ASM.StructuredOutputTest do
                Options.validate(
                  [provider: :codex, output_schema: @schema],
                  Options.Codex.schema()
+               )
+
+      assert Keyword.fetch!(validated, :output_schema) == @schema
+    end
+
+    test "antigravity accepts output_schema" do
+      assert ProviderFeatures.supports_common_feature?(:antigravity, :structured_output)
+
+      assert {:ok, validated} =
+               Options.validate(
+                 [provider: :antigravity, output_schema: @schema],
+                 Options.Antigravity.schema()
                )
 
       assert Keyword.fetch!(validated, :output_schema) == @schema

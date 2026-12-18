@@ -285,9 +285,7 @@ Relevant Antigravity provider fields:
 - `:log_file`
 
 ASM common `:cwd` remains the workspace placement key. The Antigravity core
-profile and SDK lane render the prompt with `agy --print <prompt>`. The CLI's
-plain-text stdout is normalized into assistant deltas and final result text by
-the core/SDK runtime layers. ASM also forwards
+profile and SDK lane render the prompt with `agy --print <prompt>`. With `:output_schema`, both lanes return the terminal structured value in `ASM.Result.object`. ASM also forwards
 `:transport_headless_timeout_ms` into `AntigravityCliSdk.Options`, preserving
 the SDK's finite transport orphan-reap bound independently of its stream idle
 timeout.

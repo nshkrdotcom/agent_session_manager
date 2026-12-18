@@ -55,12 +55,12 @@ Gemini model endpoints; it is not an ASM CLI provider.
 
 ## Install
 
-ASM 0.17.10 requires Elixir 1.19 or later.
+ASM 0.17.11 requires Elixir 1.19 or later.
 
 ```elixir
 def deps do
   [
-    {:agent_session_manager, "~> 0.17.10"}
+    {:agent_session_manager, "~> 0.17.11"}
   ]
 end
 ```
@@ -68,7 +68,7 @@ end
 For local workspace development, use the sibling repo as a `path:` dependency.
 
 Install Make and a C++17 compiler before building. Execution Plane Process
-0.3.4 builds the native helper from matching erlexec 2.6.0 source.
+0.3.5 uses erlexec 2.7.0 with its matching native helper.
 When upgrading an existing lockfile, update the CLI dependencies together.
 
 ```sh
@@ -82,12 +82,12 @@ always present in ASM, but they activate only when the matching optional
 provider SDK dependency is installed.
 
 Add the matching optional provider SDK when you need its SDK lane or native
-extension. These releases resolve alongside ASM 0.17.10 on Core 0.10:
+extension. These releases resolve alongside ASM 0.17.11 on Core 0.11:
 
-- `{:codex_sdk, "~> 0.22.3", optional: true}` for GPT-6.3 Astra and `:persistent` reasoning
-- `{:claude_agent_sdk, "~> 0.21.2", optional: true}` for Claude control-protocol
+- `{:codex_sdk, "~> 0.23.0", optional: true}` for GPT-6.3 Astra and `:persistent` reasoning
+- `{:claude_agent_sdk, "~> 0.21.3", optional: true}` for Claude control-protocol
   helpers and `ASM.Extensions.ProviderSDK.Claude`
-- `{:antigravity_cli_sdk, "~> 0.5.0", optional: true}` for Antigravity SDK
+- `{:antigravity_cli_sdk, "~> 0.6.0", optional: true}` for Antigravity SDK
   lane/runtime-kit availability. Antigravity currently composes through the
   common ASM provider surface and SDK runtime kit; it does not register a
   separate `ASM.Extensions.ProviderSDK.Antigravity` namespace.
@@ -975,9 +975,9 @@ accepted by every provider schema, but gated on a per-provider capability, so
 an unsupported provider fails with a typed capability error instead of quietly
 ignoring the request.
 
-- `output_schema` is gated on `:structured_output` (Claude and Codex today)
-- the `ollama*` options are gated on `:ollama` (Claude and Codex today)
-- `completion_only` is gated on `:completion_only` (Claude and Codex today).
+- `output_schema` is gated on `:structured_output` (Claude, Codex and Antigravity today)
+- the `ollama*` options are gated on `:ollama` (Claude, Codex and Antigravity today)
+- `completion_only` is gated on `:completion_only` (Claude, Codex and Antigravity today).
   Every provider schema accepts the option shape so unsupported providers fail
   on the capability instead of reporting an unknown option.
 

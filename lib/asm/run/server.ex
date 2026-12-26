@@ -93,6 +93,7 @@ defmodule ASM.Run.Server do
         {:noreply, arm_run_deadline(next_state)}
 
       {:error, %Error{} = error, next_state} ->
+        CliSubprocessCore.Attempt.finish(state.attempt, :failed)
         notify_bootstrap_waiter({:error, error})
         _ = maybe_close_backend(next_state)
         {:stop, :normal, %{next_state | error: error}}
@@ -133,6 +134,7 @@ defmodule ASM.Run.Server do
   end
 
   def handle_cast(:interrupt, state) do
+    CliSubprocessCore.Attempt.finish(state.attempt, :cancelled)
     _ = maybe_interrupt_backend(state)
 
     event =
@@ -240,6 +242,7 @@ defmodule ASM.Run.Server do
       {:noreply, state}
     else
       message = run_deadline_message(state)
+      CliSubprocessCore.Attempt.finish(state.attempt, :timed_out)
       _ = maybe_interrupt_backend(state)
 
       event =
@@ -417,6 +420,7 @@ defmodule ASM.Run.Server do
     subscription_ref = make_ref()
 
     %{
+      attempt: state.attempt,
       provider: provider,
       lane: resolution.lane,
       backend: resolution.backend,
@@ -609,6 +613,12 @@ defmodule ASM.Run.Server do
     # cleanup. A provider whose close call stalls must never hide a terminal
     # event that was already emitted from the stream consumer.
     notify_done(state)
+
+    CliSubprocessCore.Attempt.finish(
+      state.attempt,
+      if(state.status == :completed, do: :completed, else: :failed)
+    )
+
     _ = ASM.Telemetry.run_completed(state.session_id, state.run_id, state.provider, state.status)
     _ = maybe_close_backend(state)
     {:stop, :normal, state}

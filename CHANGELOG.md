@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.0] - 2026-12-25
+
+### Added
+
+- Use `ASM.stream_attempt/4` to obtain a single-use local CLI stream and an independent cleanup handle.
+
 ## [0.18.0] - 2026-12-25
 
 - Align the optional SDK examples with Core 0.12.0 across all five providers.
@@ -1097,6 +1103,7 @@ See `guides/migrating_to_v0.8.md` for migration details.
 - Basic project structure with mix.exs configuration
 - Project logo and assets
 
+[0.19.0]: https://github.com/nshkrdotcom/agent_session_manager/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/nshkrdotcom/agent_session_manager/compare/v0.17.11...v0.18.0
 [0.17.11]: https://github.com/nshkrdotcom/agent_session_manager/compare/v0.17.10...v0.17.11
 [0.17.10]: https://github.com/nshkrdotcom/agent_session_manager/compare/v0.17.9...v0.17.10

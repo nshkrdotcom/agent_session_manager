@@ -78,6 +78,26 @@ defmodule ASM do
     end
   end
 
+  @doc """
+  Open a single-use stream for a dedicated local CLI run.
+  Await the returned handle separately to observe transport closure.
+  """
+  def stream_attempt(session, prompt, opts \\ [], control \\ []) when is_binary(prompt) do
+    with {:ok, h} <- CliSubprocessCore.Attempt.open(control) do
+      opts = Keyword.update(opts, :run_module_opts, [attempt: h], &Keyword.put(&1, :attempt, h))
+      {:ok, stream(session, prompt, opts), h}
+    end
+  end
+
+  @doc "Project a dedicated event stream into the same result as query/3."
+  defdelegate attempt_result(events), to: Stream, as: :final_result
+
+  defdelegate await_attempt(handle, timeout \\ 5000), to: CliSubprocessCore.Attempt, as: :await
+
+  defdelegate cancel_attempt(handle, reason \\ :user_requested, timeout \\ 5000),
+    to: CliSubprocessCore.Attempt,
+    as: :cancel
+
   @spec stream(session_ref(), String.t(), keyword()) :: Enumerable.t()
   def stream(session, prompt, opts \\ []) when is_binary(prompt) do
     Stream.create(session, prompt, opts)

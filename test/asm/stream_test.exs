@@ -207,6 +207,24 @@ defmodule ASM.StreamTest do
     assert :ok = ASM.stop_session(session)
   end
 
+  test "dedicated attempts are isolated across runs and never infer evidence from synthetic events" do
+    {:ok, session} = ASM.start_session(provider: :grok, lane: :core)
+    {:ok, _, first} = ASM.stream_attempt(session, "unused")
+    {:ok, :accepted} = ASM.cancel_attempt(first)
+
+    {:ok, stream, second} =
+      ASM.stream_attempt(session, "test", backend_module: FakeBackend, model: "grok-4.7")
+
+    refute first.attempt_id == second.attempt_id
+    assert Stream.final_result(stream).text == "grok-4.7"
+
+    assert {:ok, %{decision: :completed, cleanup: %{status: :partial}}} =
+             ASM.await_attempt(second, 1000)
+
+    assert {:ok, %{decision: :cancelled}} = ASM.await_attempt(first, 1000)
+    ASM.stop_session(session)
+  end
+
   test "create/3 runs Grok through the core backend option path" do
     session_id = "stream-grok-" <> Integer.to_string(System.unique_integer([:positive]))
 

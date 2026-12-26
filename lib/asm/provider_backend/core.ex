@@ -22,6 +22,7 @@ defmodule ASM.ProviderBackend.Core do
          :ok <- validate_local_execution(execution_config),
          :ok <- validate_approval_posture(execution_config),
          {:ok, session_opts} <- runtime_session_opts(config),
+         session_opts = Keyword.merge(session_opts, Map.to_list(Map.take(config, [:attempt]))),
          {:ok, proxy, info} <-
            Proxy.start_link(
              starter: fn subscriber ->

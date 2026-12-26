@@ -31,8 +31,19 @@ defmodule ASM.ProviderBackend.SDK do
          config = Map.put(config, :execution_surface, execution_surface),
          :ok <- validate_approval_posture(execution_config) do
       case codex_app_server_mode(provider, config) do
-        :app_server -> start_codex_app_server_run(provider, config)
-        :exec -> start_runtime_proxy(provider, config)
+        :app_server when not is_nil(config.attempt) ->
+          {:error,
+           Error.new(
+             :config_invalid,
+             :provider,
+             "Shared app servers cannot supply dedicated transport evidence"
+           )}
+
+        :app_server ->
+          start_codex_app_server_run(provider, config)
+
+        :exec ->
+          start_runtime_proxy(provider, config)
       end
     else
       {:ok, %Execution.Config{}} ->
@@ -56,7 +67,10 @@ defmodule ASM.ProviderBackend.SDK do
   defp start_runtime_proxy(%Provider{} = provider, config) do
     with runtime when is_atom(runtime) <- provider.sdk_runtime,
          true <- Code.ensure_loaded?(runtime),
+         true <-
+           is_nil(Map.get(config, :attempt)) or function_exported?(runtime, :start_attempt, 2),
          {:ok, start_opts} <- build_start_opts(provider, config),
+         start_opts = Keyword.merge(start_opts, Map.to_list(Map.take(config, [:attempt]))),
          {:ok, proxy, info} <-
            Proxy.start_link(
              starter: fn subscriber ->

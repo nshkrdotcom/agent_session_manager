@@ -2,7 +2,7 @@ defmodule AgentSessionManager.MixProject do
   use Mix.Project
 
   @app :agent_session_manager
-  @version "0.18.0"
+  @version "0.19.0"
   @source_url "https://github.com/nshkrdotcom/agent_session_manager"
   @homepage_url "https://hex.pm/packages/agent_session_manager"
   @docs_url "https://hexdocs.pm/agent_session_manager"
@@ -99,7 +99,7 @@ defmodule AgentSessionManager.MixProject do
   end
 
   defp cli_subprocess_core_dep do
-    sibling_dep(:cli_subprocess_core, "~> 0.12.0", "../cli_subprocess_core")
+    sibling_dep(:cli_subprocess_core, "~> 0.13.0", "../cli_subprocess_core")
   end
 
   defp sibling_dep(app, requirement, relative_path) do

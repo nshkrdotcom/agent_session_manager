@@ -50,12 +50,12 @@ Gemini model endpoints; it is not an ASM CLI provider.
 
 ## Install
 
-ASM 0.18.0 requires Elixir 1.19 or later.
+ASM 0.19.0 requires Elixir 1.19 or later.
 
 ```elixir
 def deps do
   [
-    {:agent_session_manager, "~> 0.18.0"}
+    {:agent_session_manager, "~> 0.19.0"}
   ]
 end
 ```
@@ -63,7 +63,7 @@ end
 For local workspace development, use the sibling repo as a `path:` dependency.
 
 Install Make and a C++17 compiler before building. Execution Plane Process
-0.3.6 uses erlexec 2.7.0 with its matching native helper.
+0.4.0 uses erlexec 2.7.0 with its matching native helper.
 When upgrading an existing lockfile, update the CLI dependencies together.
 
 ```sh
@@ -77,17 +77,17 @@ always present in ASM, but they activate only when the matching optional
 provider SDK dependency is installed.
 
 Add the matching optional provider SDK when you need its SDK lane or native
-extension. These releases resolve alongside ASM 0.18.0 on Core 0.12:
+extension. These releases resolve alongside ASM 0.19.0 on Core 0.13:
 
-- `{:codex_sdk, "~> 0.23.1", optional: true}` for GPT-6.3 Astra and `:persistent` reasoning
-- `{:claude_agent_sdk, "~> 0.21.4", optional: true}` for Claude control-protocol
+- `{:codex_sdk, "~> 0.24.0", optional: true}` for GPT-6.3 Astra and `:persistent` reasoning
+- `{:claude_agent_sdk, "~> 0.22.0", optional: true}` for Claude control-protocol
   helpers and `ASM.Extensions.ProviderSDK.Claude`
-- `{:antigravity_cli_sdk, "~> 0.6.1", optional: true}` for Antigravity SDK
+- `{:antigravity_cli_sdk, "~> 0.7.0", optional: true}` for Antigravity SDK
   lane/runtime-kit availability. Antigravity currently composes through the
   common ASM provider surface and SDK runtime kit; it does not register a
   separate `ASM.Extensions.ProviderSDK.Antigravity` namespace.
-- `{:amp_sdk, "~> 0.9.3", optional: true}` for Amp threads and native controls
-- `{:grok_cli_sdk, "~> 0.5.0", optional: true}` for Grok headless streaming
+- `{:amp_sdk, "~> 0.10.0", optional: true}` for Amp threads and native controls
+- `{:grok_cli_sdk, "~> 0.6.0", optional: true}` for Grok headless streaming
 
 Declaring the optional dependency is the only client-side activation step. No
 extra ASM wiring is required. ASM always keeps the common surface available
@@ -1006,7 +1006,7 @@ not satisfy governed runtime-auth, provider-account, target, session, handoff,
 host-tool, or credential materialization authority.
 
 If you omit `--provider`, the example prints a usage note and exits without running a live provider. See [examples/README.md](examples/README.md) for the full example set.
-See the [Core and SDK examples](https://github.com/nshkrdotcom/agent_session_manager/tree/v0.18.0/examples/promotion_path).
+See the [Core and SDK examples](https://github.com/nshkrdotcom/agent_session_manager/tree/v0.19.0/examples/promotion_path).
 
 ## Guides
 
@@ -1050,6 +1050,10 @@ specific escape hatches.
 
 This is the orchestration boundary that lets `prompt_runner_sdk` resume the same provider
 conversation with `Continue` after a recoverable runtime failure.
+
+## Observing cleanup
+
+Use `ASM.stream_attempt/4` to obtain a single-use local CLI stream and an independent cleanup handle. A cancellation acknowledgment records a decision. A clean receipt confirms closure of the dedicated transport only. It cannot certify descendant or remote provider termination. Await the handle within 30 seconds of settlement.
 
 ## License
 

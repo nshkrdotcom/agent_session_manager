@@ -54,7 +54,7 @@ defmodule ASM.Stream do
   @spec create(GenServer.server(), String.t(), keyword()) :: Enumerable.t()
   def create(session, prompt, opts \\ []) when is_binary(prompt) and is_list(opts) do
     Elixir.Stream.resource(
-      fn -> init_stream(session, prompt, opts) end,
+      fn -> start_stream(session, prompt, opts) end,
       &next_event/1,
       &close_stream/1
     )
@@ -112,6 +112,25 @@ defmodule ASM.Stream do
     |> Enum.join()
   end
 
+  defp start_stream(session, prompt, opts) do
+    case CliSubprocessCore.Attempt.claim(get_in(opts, [:run_module_opts, :attempt])) do
+      :ok ->
+        start_once(session, prompt, opts)
+
+      {:error, _} ->
+        raise Error.new(:user_cancelled, :runtime, "This attempt is closed or already in use")
+    end
+  end
+
+  defp start_once(session, prompt, opts) do
+    init_stream(session, prompt, opts)
+  catch
+    kind, reason ->
+      CliSubprocessCore.Attempt.finish(get_in(opts, [:run_module_opts, :attempt]), :failed)
+      CliSubprocessCore.Attempt.flush(get_in(opts, [:run_module_opts, :attempt]))
+      :erlang.raise(kind, reason, __STACKTRACE__)
+  end
+
   defp init_stream(session, prompt, opts) do
     session_state = Session.Server.get_state(session)
 
@@ -158,6 +177,7 @@ defmodule ASM.Stream do
     case Session.Server.submit_run(session, prompt, run_opts) do
       {:ok, run_id, run_pid_or_queued} ->
         %{
+          attempt: get_in(run_opts, [:run_module_opts, :attempt]),
           session: session,
           run_id: run_id,
           timeout_ms: max(Keyword.get(stream_opts, :stream_timeout_ms, 60_000), 1),
@@ -219,6 +239,9 @@ defmodule ASM.Stream do
     timeout = receive_timeout(state)
 
     receive do
+      {:cli_attempt_stopped, id} when id == state.attempt.attempt_id ->
+        {:halt, state}
+
       {:asm_run_event, run_id, %Event{} = event} when run_id == state.run_id ->
         next_state = maybe_mark_started(state, event)
         {[event], next_state}
@@ -228,12 +251,15 @@ defmodule ASM.Stream do
         {:halt, %{state | done?: true}}
     after
       timeout ->
+        CliSubprocessCore.Attempt.finish(state.attempt, :timed_out)
         raise timeout_error(state)
     end
   end
 
   defp close_stream(state) do
     unless state.done? do
+      if state.attempt, do: CliSubprocessCore.Attempt.cancel(state.attempt, :consumer_closed)
+      CliSubprocessCore.Attempt.flush(state.attempt)
       _ = Session.Server.cancel_run(state.session, state.run_id)
     end
 

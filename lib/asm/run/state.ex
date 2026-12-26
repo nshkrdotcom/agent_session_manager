@@ -12,6 +12,7 @@ defmodule ASM.Run.State do
   @enforce_keys [:run_id, :session_id, :provider]
   # credo:disable-for-next-line Credo.Check.Warning.StructFieldAmount
   defstruct [
+    :attempt,
     :run_id,
     :session_id,
     :provider,
@@ -121,6 +122,7 @@ defmodule ASM.Run.State do
   @spec new(keyword()) :: t()
   def new(opts) when is_list(opts) do
     %__MODULE__{
+      attempt: Keyword.get(opts, :attempt),
       run_id: Keyword.fetch!(opts, :run_id),
       session_id: Keyword.get(opts, :session_id, ""),
       provider: Keyword.get(opts, :provider, :unknown),

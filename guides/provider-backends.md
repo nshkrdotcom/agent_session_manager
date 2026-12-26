@@ -219,7 +219,7 @@ Relevant Codex provider fields:
 - `:model`
 - `:reasoning_effort`
 
-The shared Codex picker defaults to `gpt-6.2-sol` at medium effort.
+The shared Codex picker defaults to `gpt-6.3-astra` at low effort.
 GPT-6.3 Astra defaults to low and supports `:persistent` for long-running work.
 GPT-6.2 Sol and Astra support reasoning through `:ultra`.
 

@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Hex packaging still declares the Hex requirement.
 - Accept Cursor-slot `:reasoning_effort` and carry the resolved effort through
   the model payload to the Grok CLI.
+- Point the `:cursor` provider display name, example CLI command, and install
+  docs at the Grok CLI.
 - Refresh the lockfile, including `earmark_parser` 1.4.49.
 
 ## [0.17.11] - 2026-12-18

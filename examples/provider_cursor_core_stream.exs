@@ -3,7 +3,7 @@ Code.require_file("common.exs", __DIR__)
 config =
   ASM.Examples.Common.example_config!(
     Path.basename(__ENV__.file),
-    "Run a Cursor Agent CLI stream through ASM's core cli_subprocess_core lane.",
+    "Run a Grok CLI stream through ASM's core cli_subprocess_core lane.",
     "Reply with exactly: CURSOR_CORE_OK"
   )
 

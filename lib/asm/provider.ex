@@ -254,13 +254,13 @@ defmodule ASM.Provider do
       },
       cursor: %__MODULE__{
         name: :cursor,
-        display_name: "Cursor Agent CLI",
+        display_name: "Grok CLI",
         core_profile: CliSubprocessCore.ProviderProfiles.Cursor,
         sdk_runtime: :"Elixir.CursorCliSdk.Runtime.CLI",
         example_support: %ExampleSupport{
-          cli_command: "agent",
+          cli_command: "grok",
           cli_path_env: "CURSOR_CLI_PATH",
-          install_hint: "https://cursor.com/docs/cli/overview",
+          install_hint: "Install the Grok CLI from https://x.ai/cli and ensure `grok` is on PATH",
           model_env: "ASM_CURSOR_MODEL",
           example_default_model: nil,
           sdk_app: :cursor_cli_sdk,

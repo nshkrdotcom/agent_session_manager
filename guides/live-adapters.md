@@ -10,7 +10,7 @@ Install provider CLIs and authenticate each one:
 npm install -g @anthropic-ai/claude-code
 npm install -g @openai/codex
 npm install -g @sourcegraph/amp
-# Install Cursor Agent CLI using Cursor's current CLI documentation.
+# Install the Grok CLI from https://x.ai/cli and ensure `grok` is on PATH.
 ```
 
 Optional explicit binary paths:

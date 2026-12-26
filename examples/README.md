@@ -27,9 +27,9 @@ Nothing runs by default. The live CLI examples require `--provider`.
   control-client bridge
 - `provider_codex_app_server.exs`: `ASM.Extensions.ProviderSDK.Codex`
   app-server bridge
-- `provider_cursor_core_stream.exs`: Cursor Agent CLI through ASM's core
-  `cli_subprocess_core` lane
-- `provider_cursor_sdk_stream.exs`: Cursor Agent CLI through ASM's SDK lane
+- `provider_cursor_core_stream.exs`: Grok CLI through ASM's core
+  `cli_subprocess_core` lane on the `:cursor` slot
+- `provider_cursor_sdk_stream.exs`: Grok CLI through ASM's SDK lane
   backed by `cursor_cli_sdk`
 - `promotion_path/README.md`: promotion-path hub for ASM core lane,
   SDK-backed lane, SDK-direct ownership links, and inference

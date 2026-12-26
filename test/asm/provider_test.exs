@@ -21,14 +21,14 @@ defmodule ASM.ProviderTest do
     assert {:ok, provider} = Provider.resolve("cursor")
 
     assert provider.name == :cursor
-    assert provider.display_name == "Cursor Agent CLI"
+    assert provider.display_name == "Grok CLI"
     assert provider.core_profile == CliSubprocessCore.ProviderProfiles.Cursor
     assert provider.sdk_runtime == CursorCliSdk.Runtime.CLI
     assert provider.options_schema == ASM.Options.Cursor.schema()
 
     support = Provider.example_support!(provider)
 
-    assert support.cli_command == "agent"
+    assert support.cli_command == "grok"
     assert support.cli_path_env == "CURSOR_CLI_PATH"
     assert support.model_env == "ASM_CURSOR_MODEL"
     assert support.sdk_app == :cursor_cli_sdk

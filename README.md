@@ -21,7 +21,7 @@ Supported providers:
 - Claude CLI
 - Codex CLI (`exec` mode plus SDK app-server host tools when requested)
 - Amp CLI
-- Cursor Agent CLI
+- Grok CLI (`grok`) on the `:cursor` provider slot
 - Antigravity CLI
 
 Antigravity is the current Google coding-agent SDK route. Gemini CLI and
@@ -114,7 +114,7 @@ Install provider CLIs you plan to use:
 npm install -g @anthropic-ai/claude-code
 npm install -g @openai/codex
 npm install -g @sourcegraph/amp
-# Install Cursor Agent CLI using Cursor's current CLI documentation.
+# Install the Grok CLI from https://x.ai/cli and ensure `grok` is on PATH.
 # Install the Antigravity CLI agent binary (`agy`) using its current CLI documentation.
 ```
 

@@ -1,6 +1,6 @@
 defmodule ASM.Options.Cursor do
   @moduledoc """
-  Cursor Agent CLI provider-specific option schema.
+  Grok CLI provider-specific option schema for the `:cursor` slot.
   """
 
   @spec schema() :: keyword()

@@ -634,4 +634,13 @@ defmodule ASM.RuntimeAuthTest do
       end)
     end
   end
+
+  test "Grok runtime auth env keys are unique and include the CLI credential names" do
+    keys = ASM.RuntimeAuth.provider_auth_env_keys(:grok)
+
+    assert keys == Enum.uniq(keys)
+    assert "XAI_API_KEY" in keys
+    assert "GROK_CODE_XAI_API_KEY" in keys
+    refute "SPACEXSI_API_KEY" in keys
+  end
 end

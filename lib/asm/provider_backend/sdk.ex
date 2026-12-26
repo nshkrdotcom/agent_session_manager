@@ -583,6 +583,8 @@ defmodule ASM.ProviderBackend.SDK do
       disallowed_tools: kw(config, :disallowed_tools, []),
       allow: kw(config, :allow, []),
       deny: kw(config, :deny, []),
+      api_key: kw(config, :api_key),
+      env: kw(config, :env, %{}),
       resume: continuation_resume_id(config),
       continue: grok_continue?(config),
       timeout_ms: kw(config, :transport_timeout_ms),

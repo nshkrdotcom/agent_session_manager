@@ -957,7 +957,9 @@ defmodule ASM.ProviderBackend.SDKTest do
         tools: ["read_file"],
         disallowed_tools: ["web_search"],
         allow: ["Bash(echo*)"],
-        deny: ["Bash(rm*)"]
+        deny: ["Bash(rm*)"],
+        api_key: "sdk-key",
+        env: %{"GROK_EXTRA" => "1"}
       ],
       metadata: %{test_pid: self()}
     }
@@ -991,6 +993,8 @@ defmodule ASM.ProviderBackend.SDKTest do
     assert options.disallowed_tools == ["web_search"]
     assert options.allow == ["Bash(echo*)"]
     assert options.deny == ["Bash(rm*)"]
+    assert options.api_key == "sdk-key"
+    assert options.env == %{"GROK_EXTRA" => "1"}
     assert options.resume == "grok-session-123"
     assert Keyword.fetch!(start_opts, :prompt) == "hello"
 

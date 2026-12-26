@@ -65,7 +65,7 @@ defmodule ASM.RuntimeAuth do
     grok: [
       "ASM_GROK_MODEL",
       "XAI_API_KEY",
-      "XAI_API_KEY",
+      "GROK_CODE_XAI_API_KEY",
       "GROK_CLI_PATH",
       "GROK_CONFIG_DIR",
       "GROK_HOME",

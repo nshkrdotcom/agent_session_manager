@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Resume `:grok` through exact ASM continuation on `--resume`, accept Grok
   `:output_schema`, and forward headless tool and turn controls on both
   lanes.
+- Forward Grok `:api_key` and `:env` on the SDK lane, list unique Grok
+  auth env keys including legacy `GROK_CODE_XAI_API_KEY`, and keep
+  `XAI_API_KEY` as the canonical credential name.
 - Point the `:grok` provider display name, example CLI command, and install
   docs at the Grok CLI.
 - Refresh the lockfile, including `earmark_parser` 1.4.49.

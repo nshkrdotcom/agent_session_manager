@@ -346,8 +346,15 @@ Grok `:ask` is `ASM.Options.Grok` `mode: :ask`, not an ASM permission mode.
 Auth and command path ownership:
 
 - `XAI_API_KEY`
+- `GROK_CODE_XAI_API_KEY` (legacy CLI fallback when `XAI_API_KEY` is unset)
 - `GROK_CLI_PATH`
 - `ASM_GROK_MODEL`
+
+The SDK lane forwards `:api_key` and `:env` into `GrokCliSdk.Options`.
+Standalone `:api_key` becomes `XAI_API_KEY`. Current public docs brand the
+platform SpaceXSI; the credential name stayed `XAI_API_KEY`. Native
+`--json-schema` is blocked on Grok Build 2.0 unified login when that login
+uses Cursor-managed inference.
 
 In governed ASM mode, Grok follows the same fail-closed family as
 Claude/Amp. Provider auth, command, cwd, env, execution surface, and

@@ -34,3 +34,12 @@ not remain routable.
 
 The caller never needs to know whether the run is executing on the core or SDK
 lane.
+
+## Stopping a dedicated run
+
+`ASM.stream_attempt(session, prompt, options, control)` returns `{:ok, events, handle}` for a dedicated local CLI run. Consume events once. Use `ASM.cancel_attempt(handle)` to request a stop and `ASM.await_attempt(handle, 6_000)` to observe cleanup.
+
+A cancellation acknowledgment records the decision. Check the receipt for
+`:transport_closed` before reusing resources. A wait timeout leaves cleanup
+running. Local transport closure cannot prove descendant exit, remote
+termination or the end of billing.

@@ -67,6 +67,8 @@ defmodule ASM.Examples.Common do
           help: :boolean,
           lane: :string,
           model: :string,
+          reasoning_effort: :string,
+          effort: :string,
           ollama: :boolean,
           ollama_base_url: :string,
           ollama_http: :boolean,
@@ -477,6 +479,10 @@ defmodule ASM.Examples.Common do
           Keyword.get(opts, :model) ||
             ASM.Env.get(example_support.model_env) ||
             example_support.example_default_model
+        )
+        |> put_opt(
+          :reasoning_effort,
+          Keyword.get(opts, :reasoning_effort) || Keyword.get(opts, :effort)
         )
         |> put_opt(:permission_mode, permission_mode)
         |> put_opt(:ollama, Keyword.get(opts, :ollama))
@@ -1064,6 +1070,7 @@ defmodule ASM.Examples.Common do
       --lane <name>             Optional. One of core, auto, sdk. Defaults to core.
       --prompt <text>           Optional. Defaults to the built-in prompt below.
       --model <name>            Optional. Overrides the provider model env var.
+      --reasoning-effort <lvl>  Optional. Alias: --effort. Pins the provider reasoning effort.
       --cli-path <path|command> Optional. Overrides the provider CLI env var and launcher.
       --permission-mode <mode>  Optional. Defaults to ASM_PERMISSION_MODE when set, otherwise the examples force bypass mode.
       --danger-full-access      Optional. Example alias for --permission-mode bypass.

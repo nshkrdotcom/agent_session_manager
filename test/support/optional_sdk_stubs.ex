@@ -755,6 +755,7 @@ unless Code.ensure_loaded?(CursorCliSdk.Options) do
               governed_authority: nil,
               model_payload: nil,
               model: nil,
+              reasoning_effort: nil,
               mode: :agent,
               api_key: nil,
               cli_command: nil,

@@ -13,6 +13,7 @@ defmodule ASM.Options.CursorTest do
                [
                  provider: :cursor,
                  model: "grok-4.7",
+                 reasoning_effort: :low,
                  permission_mode: :bypass,
                  mode: :ask,
                  sandbox: :enabled,
@@ -27,6 +28,7 @@ defmodule ASM.Options.CursorTest do
              )
 
     assert validated[:provider] == :cursor
+    assert validated[:reasoning_effort] == :low
     assert validated[:permission_mode] == :bypass
     assert validated[:provider_permission_mode] == :bypass
     assert validated[:mode] == :ask
@@ -82,7 +84,7 @@ defmodule ASM.Options.CursorTest do
   test "finalize_provider_opts attaches the Cursor model payload and preserves native options" do
     assert {:ok, validated} =
              Options.validate(
-               [provider: :cursor, model: "grok-4.7", mode: :plan],
+               [provider: :cursor, model: "grok-4.7", reasoning_effort: :low, mode: :plan],
                @schema
              )
 
@@ -94,7 +96,9 @@ defmodule ASM.Options.CursorTest do
     assert payload.provider == :cursor
     assert payload.requested_model == "grok-4.7"
     assert payload.resolved_model == "grok-4.7"
+    assert payload.reasoning == "low"
     assert finalized[:mode] == :plan
     refute Keyword.has_key?(finalized, :model)
+    refute Keyword.has_key?(finalized, :reasoning_effort)
   end
 end

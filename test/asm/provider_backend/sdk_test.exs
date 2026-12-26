@@ -946,6 +946,7 @@ defmodule ASM.ProviderBackend.SDKTest do
       continuation: %{strategy: :exact, provider_session_id: "cursor-session-123"},
       provider_opts: [
         model: "grok-4.7",
+        reasoning_effort: :low,
         mode: :ask,
         permission_mode: :bypass,
         provider_permission_mode: :bypass,
@@ -974,6 +975,8 @@ defmodule ASM.ProviderBackend.SDKTest do
     assert options.execution_surface == execution_surface
     assert options.mode == :ask
     assert options.permission_mode == :bypass
+    assert options.model == "grok-4.7"
+    assert options.model_payload.reasoning == "low"
     assert options.approve_mcps == true
     assert options.plugin_dirs == ["plugins/cursor"]
     assert options.resume == "cursor-session-123"

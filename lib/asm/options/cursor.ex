@@ -7,6 +7,10 @@ defmodule ASM.Options.Cursor do
   def schema do
     [
       model: [type: :string],
+      reasoning_effort: [
+        type: {:or, [{:in, [:none, :minimal, :low, :medium, :high, :xhigh, :max]}, :string, nil]},
+        default: nil
+      ],
       mode: [type: {:or, [{:in, [:agent, :plan, :ask]}, :string, nil]}, default: nil],
       sandbox: [
         type: {:or, [{:in, [:enabled, :disabled]}, :boolean, :string, nil]},

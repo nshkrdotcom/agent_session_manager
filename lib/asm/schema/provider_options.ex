@@ -119,6 +119,7 @@ defmodule ASM.Schema.ProviderOptions do
 
   @cursor_fields %{
     model: Conventions.optional_trimmed_string(),
+    reasoning_effort: Conventions.optional_any(),
     mode: Conventions.optional_any(),
     sandbox: Conventions.optional_any(),
     approve_mcps: Zoi.boolean(),

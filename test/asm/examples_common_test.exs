@@ -194,6 +194,32 @@ defmodule ASM.Examples.CommonTest do
     assert payload.env_overrides["ANTHROPIC_AUTH_TOKEN"] == "ollama"
   end
 
+  test "common example parser pins Cursor reasoning effort onto the model payload" do
+    assert {:ok, config} =
+             Common.build_example_config(
+               [
+                 "--provider",
+                 "cursor",
+                 "--cli-path",
+                 @cli_path,
+                 "--model",
+                 "grok-4.7",
+                 "--effort",
+                 "low"
+               ],
+               @script_name,
+               @description,
+               @default_prompt,
+               []
+             )
+
+    payload = Keyword.fetch!(config.provider_opts, :model_payload)
+
+    assert payload.resolved_model == "grok-4.7"
+    assert payload.reasoning == "low"
+    assert config.session_opts[:reasoning_effort] == "low"
+  end
+
   test "common example parser injects ssh execution_surface metadata" do
     assert {:ok, config} =
              Common.build_example_config(

@@ -19,6 +19,7 @@ defmodule ASM.Extensions.ProviderSDK.Cursor do
   @asm_derived_option_keys [
     :model,
     :model_payload,
+    :reasoning_effort,
     :cli_command,
     :cwd,
     :execution_surface,
@@ -85,6 +86,7 @@ defmodule ASM.Extensions.ProviderSDK.Cursor do
   defp sdk_option_attrs(common) when is_map(common) do
     []
     |> Derivation.maybe_put(:model, Map.get(common, :model))
+    |> Derivation.maybe_put(:reasoning_effort, Map.get(common, :reasoning_effort))
     |> Derivation.maybe_put(:cli_command, Map.get(common, :cli_path))
     |> Derivation.maybe_put(:cwd, Map.get(common, :cwd))
     |> Derivation.maybe_put(:execution_surface, Map.get(common, :execution_surface))

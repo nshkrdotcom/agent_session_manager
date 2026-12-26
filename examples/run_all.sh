@@ -28,7 +28,7 @@ Usage:
   ./examples/run_all.sh --provider codex --ollama --ollama-model gpt-oss:20b
   ./examples/run_all.sh --provider claude --provider codex --ollama --ollama-model llama3.2
   ./examples/run_all.sh --provider claude --provider antigravity
-  ./examples/run_all.sh --provider cursor
+  ./examples/run_all.sh --provider cursor --model grok-4.7 --effort low
   ./examples/run_all.sh --provider antigravity
   ./examples/run_all.sh --provider amp --lane sdk --sdk-root ../amp_sdk
   ./examples/run_all.sh --provider codex --ssh-host example.internal

@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Require CLI Subprocess Core 0.12.0 and follow the Grok CLI contract on the
   `:cursor` provider slot. Bypass permission now emits `--always-approve`, and
   the default Cursor-slot model is `grok-4.7`.
+- Accept Cursor-slot `:reasoning_effort` and carry the resolved effort through
+  the model payload to the Grok CLI.
 - Refresh the lockfile, including `earmark_parser` 1.4.49.
 
 ## [0.17.11] - 2026-12-18

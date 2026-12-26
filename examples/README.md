@@ -134,8 +134,8 @@ mix run --no-start examples/live_query.exs -- --provider cursor
 mix run --no-start examples/live_query.exs -- --provider antigravity
 mix run --no-start examples/live_query.exs -- --provider antigravity --lane sdk --sdk-root ../antigravity_cli_sdk
 mix run --no-start examples/provider_antigravity_core_stream.exs -- --provider antigravity
-mix run --no-start examples/provider_cursor_core_stream.exs -- --provider cursor
-mix run --no-start examples/provider_cursor_sdk_stream.exs -- --provider cursor --lane sdk
+mix run --no-start examples/provider_cursor_core_stream.exs -- --provider cursor --model grok-4.7 --effort low
+mix run --no-start examples/provider_cursor_sdk_stream.exs -- --provider cursor --lane sdk --model grok-4.7 --effort low
 mix run --no-start examples/live_query.exs -- --provider codex --ssh-host example.internal
 mix run --no-start examples/live_query.exs -- --provider codex --ssh-host example.internal --danger-full-access
 mix run --no-start examples/live_query.exs -- --provider claude --ssh-host builder@example.internal --ssh-port 2222
@@ -153,6 +153,7 @@ Shared flags:
 - `--lane <core|auto|sdk>` for common-surface examples
 - `--prompt <text>`
 - `--model <name>`
+- `--reasoning-effort <level>` (`--effort` is accepted as the same flag)
 - `--stream` for `inference_endpoint_http.exs`
 - `--cli-path <path|command>`
 - `--permission-mode <mode>`
@@ -177,7 +178,7 @@ instead of blocking on password or connection prompts.
 ./examples/run_all.sh --provider codex --ollama --ollama-model gpt-oss:20b
 ./examples/run_all.sh --provider claude --provider codex --ollama --ollama-model llama3.2
 ./examples/run_all.sh --provider amp --lane sdk --sdk-root ../amp_sdk
-./examples/run_all.sh --provider cursor
+./examples/run_all.sh --provider cursor --model grok-4.7 --effort low
 ./examples/run_all.sh --provider antigravity
 ./examples/run_all.sh --provider antigravity --lane sdk --sdk-root ../antigravity_cli_sdk
 ./examples/run_all.sh --provider codex --ssh-host example.internal

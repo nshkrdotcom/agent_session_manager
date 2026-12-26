@@ -48,7 +48,7 @@ defmodule ASM.ReleasePreparationTest do
     refute inspect(publish_deps) =~ "github:"
   end
 
-  test "a sibling checkout is used when Core is unpublished" do
+  test "local development uses a Core sibling when present and Hex otherwise" do
     code =
       """
       Mix.start()
@@ -67,7 +67,11 @@ defmodule ASM.ReleasePreparationTest do
     local_deps = output |> String.trim() |> Base.decode64!() |> :erlang.binary_to_term()
     opts = Keyword.fetch!(local_deps, :cli_subprocess_core)
 
-    assert opts[:path] == "../cli_subprocess_core"
+    if File.regular?(Path.expand("../cli_subprocess_core/mix.exs", @repo_root)) do
+      assert opts == [path: "../cli_subprocess_core", override: true]
+    else
+      assert opts == "~> 0.12.0"
+    end
   end
 
   test "package metadata includes the public docs" do
@@ -140,8 +144,11 @@ defmodule ASM.ReleasePreparationTest do
     assert readme =~ "five first-party CLI providers"
     assert readme =~ "Antigravity is the current Google coding-agent SDK"
     assert readme =~ "`gemini_ex` is a distinct model API SDK"
-    assert readme =~ ~s({:claude_agent_sdk, "~> 0.21.3", optional: true})
-    assert readme =~ ~s({:antigravity_cli_sdk, "~> 0.6.0", optional: true})
+    assert readme =~ ~s({:claude_agent_sdk, "~> 0.21.4", optional: true})
+    assert readme =~ ~s({:antigravity_cli_sdk, "~> 0.6.1", optional: true})
+    assert readme =~ ~s({:codex_sdk, "~> 0.23.1", optional: true})
+    assert readme =~ ~s({:amp_sdk, "~> 0.9.3", optional: true})
+    assert readme =~ ~s({:grok_cli_sdk, "~> 0.5.0", optional: true})
     refute readme =~ "cannot be combined with Core"
     assert changelog =~ "## [0.12.1] - 2026-07-27"
 

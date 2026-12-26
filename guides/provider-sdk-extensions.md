@@ -152,7 +152,7 @@ asm_opts = [
   provider: :claude,
   cwd: File.cwd!(),
   execution_environment: [permission_mode: :plan],
-  model: "claude-sonnet-5-5",
+  model: "claude-sonnet-5-6",
   reasoning_effort: :medium,
   execution_surface: [
     surface_kind: :ssh_exec,

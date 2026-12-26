@@ -59,7 +59,7 @@ defmodule ASM.Extensions.ProviderSDK.ClaudeTest do
       env: %{"FOO" => "bar"},
       cli_path: "/usr/local/bin/claude",
       permission_mode: :auto,
-      model: "claude-sonnet-5-5",
+      model: "claude-sonnet-5-6",
       reasoning_effort: :xhigh,
       max_turns: 3,
       include_thinking: true,
@@ -81,7 +81,7 @@ defmodule ASM.Extensions.ProviderSDK.ClaudeTest do
     assert options.env == %{"FOO" => "bar"}
     assert options.path_to_claude_code_executable == "/usr/local/bin/claude"
     assert options.permission_mode == :accept_edits
-    assert options.model == "claude-sonnet-5-5"
+    assert options.model == "claude-sonnet-5-6"
     assert options.effort == :xhigh
     assert options.max_turns == 3
     assert options.timeout_ms == 12_000

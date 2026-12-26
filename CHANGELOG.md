@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.18.0] - 2026-12-25
 
+- Align the optional SDK examples with Core 0.12.0 across all five providers.
+- Support Claude Opus 5.6 and Sonnet 5.6 through Core and the optional Claude SDK 0.21.4.
 - Rename the Grok provider slot to `:grok`, the optional SDK app to
   `:grok_cli_sdk`, and the CLI path environment variable to `GROK_CLI_PATH`.
 - Require CLI Subprocess Core 0.12.0 and follow the Grok CLI contract on the
@@ -1095,6 +1097,8 @@ See `guides/migrating_to_v0.8.md` for migration details.
 - Basic project structure with mix.exs configuration
 - Project logo and assets
 
+[0.18.0]: https://github.com/nshkrdotcom/agent_session_manager/compare/v0.17.11...v0.18.0
+[0.17.11]: https://github.com/nshkrdotcom/agent_session_manager/compare/v0.17.10...v0.17.11
 [0.17.10]: https://github.com/nshkrdotcom/agent_session_manager/compare/v0.17.9...v0.17.10
 [0.17.9]: https://github.com/nshkrdotcom/agent_session_manager/compare/v0.17.8...v0.17.9
 [0.17.8]: https://github.com/nshkrdotcom/agent_session_manager/compare/v0.17.7...v0.17.8

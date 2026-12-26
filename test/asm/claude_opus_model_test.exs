@@ -56,7 +56,8 @@ defmodule ASM.ClaudeOpusModelTest do
     assert default.resolved_model == "sonnet"
     assert default.reasoning == "medium"
 
-    for model <- ~w(claude-opus-5-5 claude-sonnet-5-5 claude-haiku-5-5 claude-fable-5-2) do
+    for model <-
+          ~w(claude-opus-5-6 claude-sonnet-5-6 claude-opus-5-5 claude-sonnet-5-5 claude-haiku-5-5 claude-fable-5-2) do
       assert {:ok, payload} = Options.resolve_model_payload(:claude, model: model)
       assert payload.resolved_model == model
       assert payload.reasoning == "medium"

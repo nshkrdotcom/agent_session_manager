@@ -68,7 +68,7 @@ end
 For local workspace development, use the sibling repo as a `path:` dependency.
 
 Install Make and a C++17 compiler before building. Execution Plane Process
-0.3.5 uses erlexec 2.7.0 with its matching native helper.
+0.3.6 uses erlexec 2.7.0 with its matching native helper.
 When upgrading an existing lockfile, update the CLI dependencies together.
 
 ```sh
@@ -84,16 +84,15 @@ provider SDK dependency is installed.
 Add the matching optional provider SDK when you need its SDK lane or native
 extension. These releases resolve alongside ASM 0.18.0 on Core 0.12:
 
-- `{:codex_sdk, "~> 0.23.0", optional: true}` for GPT-6.3 Astra and `:persistent` reasoning
-- `{:claude_agent_sdk, "~> 0.21.3", optional: true}` for Claude control-protocol
+- `{:codex_sdk, "~> 0.23.1", optional: true}` for GPT-6.3 Astra and `:persistent` reasoning
+- `{:claude_agent_sdk, "~> 0.21.4", optional: true}` for Claude control-protocol
   helpers and `ASM.Extensions.ProviderSDK.Claude`
-- `{:antigravity_cli_sdk, "~> 0.6.0", optional: true}` for Antigravity SDK
+- `{:antigravity_cli_sdk, "~> 0.6.1", optional: true}` for Antigravity SDK
   lane/runtime-kit availability. Antigravity currently composes through the
   common ASM provider surface and SDK runtime kit; it does not register a
   separate `ASM.Extensions.ProviderSDK.Antigravity` namespace.
-
-Amp SDK 0.9.2 requires Core 0.9. Grok CLI SDK 0.5.0 requires Core 0.12.
-Use ASM's core lane for Amp with this release.
+- `{:amp_sdk, "~> 0.9.3", optional: true}` for Amp threads and native controls
+- `{:grok_cli_sdk, "~> 0.5.0", optional: true}` for Grok headless streaming
 
 Declaring the optional dependency is the only client-side activation step. No
 extra ASM wiring is required. ASM always keeps the common surface available
@@ -410,7 +409,7 @@ Relevant Claude provider opts:
   require an explicit opt-in here. Do not "align" the two.
 
 Core supplies ASM's default `sonnet` selection at medium effort. Current
-Claude Code versions resolve `sonnet` to Sonnet 5.5 on Anthropic's first-party
+Claude Code versions resolve `sonnet` to Sonnet 5.6 on Anthropic's first-party
 service. Use a full model ID to pin the version or set `:reasoning_effort`
 to choose a different effort level. See the [provider backend guide](guides/provider-backends.md#claude-backend-specific-model-inputs).
 

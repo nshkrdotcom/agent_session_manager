@@ -188,7 +188,7 @@ payload to either the core Claude profile or `ClaudeAgentSDK.Options`.
 
 ASM inherits the default `sonnet` alias and medium effort from Core. Claude
 Code resolves aliases for your CLI version and provider. Core recognizes the
-pinned IDs `claude-sonnet-5-5`, `claude-opus-5-5`, `claude-haiku-5-5`, and
+pinned IDs `claude-sonnet-5-6`, `claude-opus-5-6`, `claude-haiku-5-5`, and
 `claude-fable-5-2`. These models support `:low`, `:medium`, `:high`,
 `:xhigh`, and `:max` in Claude Code. `claude-mythos-5-2` is a restricted
 selection. Check provider access and CLI version in the

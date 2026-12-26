@@ -184,10 +184,8 @@ defmodule AgentSessionManager.MixProject do
       "guides/approvals-and-interrupts.md": [title: "Approvals And Interrupts"],
       "guides/live-adapters.md": [title: "Live Adapters"],
       "guides/boundary-enforcement.md": [title: "Boundary Enforcement"],
-      "guides/migrating-to-0.12.md": [title: "Migrating to 0.12"],
       "guides/migrating-to-0.15.md": [title: "Migrating to 0.15"],
       "examples/README.md": [title: "Examples", filename: "examples"],
-      "guides/release-train-2026-09-29.md": [title: "2026-09-29 Release Train"],
       "CHANGELOG.md": [title: "Changelog"],
       LICENSE: [title: "License"]
     ]
@@ -214,7 +212,6 @@ defmodule AgentSessionManager.MixProject do
       Architecture: ["guides/boundary-enforcement.md"],
       Reference: [
         "guides/migrating-to-0.15.md",
-        "guides/migrating-to-0.12.md",
         "CHANGELOG.md",
         "LICENSE"
       ]

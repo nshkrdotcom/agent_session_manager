@@ -109,7 +109,10 @@ defmodule ASM.ReleasePreparationTest do
     assert header =~ ~s(src="assets/agent_session_manager.svg")
     assert header =~ ~s(width="200")
     assert header =~ ~s(href="https://github.com/nshkrdotcom/agent_session_manager")
-    assert header =~ ~s(href="LICENSE")
+
+    assert header =~
+             ~s(href="https://github.com/nshkrdotcom/agent_session_manager/blob/main/LICENSE")
+
     assert length(Regex.scan(~r/img\.shields\.io/, header)) == 2
   end
 

@@ -1,14 +1,10 @@
 <p align="center">
-  <img src="assets/agent_session_manager.svg" alt="Agent Session Manager" width="200" />
+  <img src="assets/agent_session_manager.svg" alt="ASM (Agent Session Manager)" width="200" height="200">
 </p>
 
 <p align="center">
-  <a href="https://github.com/nshkrdotcom/agent_session_manager">
-    <img src="https://img.shields.io/badge/github-nshkrdotcom%2Fagent__session__manager-24292e.svg" alt="GitHub" />
-  </a>
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" />
-  </a>
+  <a href="https://github.com/nshkrdotcom/agent_session_manager"><img src="https://img.shields.io/badge/GitHub-nshkrdotcom%2Fagent__session__manager-24292e?logo=github" alt="GitHub"></a>
+  <a href="https://github.com/nshkrdotcom/agent_session_manager/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
 </p>
 
 # ASM (Agent Session Manager)
@@ -38,7 +34,6 @@ Gemini model endpoints; it is not an ASM CLI provider.
 - `guides/inference-endpoints.md` - `ASM.InferenceEndpoint` publication and endpoint contracts
 - `guides/common-and-partial-provider-features.md` - normalized permission terms and partial common features such as Ollama
 - `guides/event-model-and-result-projection.md` - stream projection and reducers
-- `guides/migrating-to-0.12.md` - Core 0.4 and SDK-lane migration notes
 - `examples/README.md` - live and offline proof entrypoints
 
 ## Why ASM
@@ -99,11 +94,6 @@ extra ASM wiring is required. ASM always keeps the common surface available
 through `cli_subprocess_core`, auto-detects optional provider runtime
 availability, and activates only the provider-native extension namespaces
 backed by the installed optional SDKs.
-
-The package publication order for this stack remains `cli_subprocess_core`
-first, then compatible provider SDK packages, then `agent_session_manager`.
-Provider SDKs remain optional runtime additions, not package dependencies or
-publication prerequisites of ASM itself.
 
 ## CLI Setup
 
@@ -517,7 +507,7 @@ command overrides, cwd overrides, session refs, target refs, or raw env maps as
 governed authority. Those values remain standalone/example compatibility knobs
 only.
 
-Phase 14 governed handoff uses `ASM.RuntimeAuth.handoff_packet/2` and
+Governed handoff uses `ASM.RuntimeAuth.handoff_packet/2` and
 `ASM.RuntimeAuth.accept_handoff/2`. The packet is ref-only and preserves
 tenant, installation, authority, connector, provider account, credential
 handle, credential lease, native-auth assertion, target, operation, trace, and
@@ -533,7 +523,7 @@ See [Provider Backends](guides/provider-backends.md) for the backend contract an
 
 ## Provider SDK Extensions
 
-Phase 4 keeps an explicit provider-native extension foundation above the
+ASM supports provider-specific extensions above the
 normalized kernel.
 
 Use `ASM.Extensions.ProviderSDK` when you need to discover optional richer
@@ -1016,7 +1006,7 @@ not satisfy governed runtime-auth, provider-account, target, session, handoff,
 host-tool, or credential materialization authority.
 
 If you omit `--provider`, the example prints a usage note and exits without running a live provider. See [examples/README.md](examples/README.md) for the full example set.
-The promotion-path hub is [examples/promotion_path/README.md](examples/promotion_path/README.md).
+See the [Core and SDK examples](https://github.com/nshkrdotcom/agent_session_manager/tree/v0.18.0/examples/promotion_path).
 
 ## Guides
 
@@ -1038,18 +1028,6 @@ Per-session subtree strategy uses `:rest_for_one`:
 - `ASM.Session.Server`
 
 Run workers are `restart: :temporary` to avoid restart loops after normal completion.
-
-## Quality Gates
-
-```bash
-mix format --check-formatted
-mix compile --warnings-as-errors
-mix test
-mix credo --strict
-mix dialyzer
-mix docs
-mix hex.build
-```
 
 ## Model Selection Contract
 
@@ -1075,6 +1053,4 @@ conversation with `Continue` after a recoverable runtime failure.
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
-
-Release preparation and Hex lock handoff: [2026-09-29 release train](guides/release-train-2026-09-29.md).
+Licensed under the [MIT License](LICENSE).

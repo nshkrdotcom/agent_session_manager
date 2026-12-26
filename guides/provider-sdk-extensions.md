@@ -1,6 +1,6 @@
 # Provider SDK Extensions Guide
 
-Phase 3 keeps an explicit optional layer for provider-native surfaces above
+ASM provides an explicit optional layer for provider-native surfaces above
 ASM's normalized kernel.
 
 ## Kernel Versus Extension Split

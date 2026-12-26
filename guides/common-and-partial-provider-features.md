@@ -289,9 +289,6 @@ object from prose.
 
 ### Where This Boundary Sits
 
-`codex_sdk/AGENTS.md` states that output schemas belong in that SDK, and this
-guide does not contradict it. The split is:
-
 - ASM owns the **capability vocabulary** (`:structured_output`, its per-provider
   support state and wire form) and the **normalized option** (`:output_schema`),
   because a caller choosing between providers needs to ask one question in one

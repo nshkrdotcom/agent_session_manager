@@ -33,9 +33,9 @@ defmodule ASM.ReleasePreparationTest do
       """
 
     {output, 0} =
-      System.cmd("elixir", ["-e", code],
+      System.cmd("elixir", ["-e", code, "hex.build"],
         cd: @repo_root,
-        env: [{"MIX_WORKSPACE_OPS_BOOTSTRAP", nil}, {"MIX_EXS", nil}],
+        env: [{"MIX_EXS", nil}],
         stderr_to_stdout: true
       )
 
@@ -46,6 +46,28 @@ defmodule ASM.ReleasePreparationTest do
 
     refute inspect(publish_deps) =~ "path:"
     refute inspect(publish_deps) =~ "github:"
+  end
+
+  test "a sibling checkout is used when Core is unpublished" do
+    code =
+      """
+      Mix.start()
+      Mix.Project.in_project(:agent_session_manager, ".", fn _ ->
+        Mix.Project.config()[:deps] |> :erlang.term_to_binary() |> Base.encode64() |> IO.puts()
+      end)
+      """
+
+    {output, 0} =
+      System.cmd("elixir", ["-e", code],
+        cd: @repo_root,
+        env: [{"MIX_EXS", nil}],
+        stderr_to_stdout: true
+      )
+
+    local_deps = output |> String.trim() |> Base.decode64!() |> :erlang.binary_to_term()
+    opts = Keyword.fetch!(local_deps, :cli_subprocess_core)
+
+    assert opts[:path] == "../cli_subprocess_core"
   end
 
   test "package metadata includes the public docs" do

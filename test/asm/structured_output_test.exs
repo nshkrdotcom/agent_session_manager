@@ -31,8 +31,8 @@ defmodule ASM.StructuredOutputTest do
       assert ProviderFeatures.supports_common_feature?(:codex, :structured_output)
     end
 
-    test "cursor and amp report structured output as unsupported" do
-      for provider <- [:cursor, :amp] do
+    test "grok and amp report structured output as unsupported" do
+      for provider <- [:grok, :amp] do
         manifest = ProviderFeatures.common_feature!(provider, :structured_output)
 
         assert manifest.supported? == false
@@ -76,16 +76,16 @@ defmodule ASM.StructuredOutputTest do
       assert Keyword.fetch!(validated, :output_schema) == @schema
     end
 
-    test "cursor is refused with a typed capability error, not a schema shape error" do
+    test "grok is refused with a typed capability error, not a schema shape error" do
       assert {:error, %Error{} = error} =
                Options.validate(
-                 [provider: :cursor, output_schema: @schema],
-                 Options.Cursor.schema()
+                 [provider: :grok, output_schema: @schema],
+                 Options.Grok.schema()
                )
 
       assert error.kind == :config_invalid
       assert error.domain == :config
-      assert error.message =~ ":cursor"
+      assert error.message =~ ":grok"
       assert error.message =~ ":output_schema"
       assert error.message =~ ":structured_output"
       refute error.message =~ "unknown options"
@@ -107,8 +107,8 @@ defmodule ASM.StructuredOutputTest do
     test "a nil output_schema never trips the gate" do
       assert {:ok, validated} =
                Options.validate(
-                 [provider: :cursor, output_schema: nil],
-                 Options.Cursor.schema()
+                 [provider: :grok, output_schema: nil],
+                 Options.Grok.schema()
                )
 
       assert Keyword.get(validated, :output_schema) == nil

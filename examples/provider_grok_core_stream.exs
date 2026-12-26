@@ -4,10 +4,10 @@ config =
   ASM.Examples.Common.example_config!(
     Path.basename(__ENV__.file),
     "Run a Grok CLI stream through ASM's core cli_subprocess_core lane.",
-    "Reply with exactly: CURSOR_CORE_OK"
+    "Reply with exactly: GROK_CORE_OK"
   )
 
-ASM.Examples.Common.assert_provider!(config, :cursor)
+ASM.Examples.Common.assert_provider!(config, :grok)
 
 session = ASM.Examples.Common.start_session!(config)
 
@@ -21,10 +21,10 @@ try do
     ASM.Examples.Common.stream_to_result!(session, config.prompt)
 
   IO.puts("event_count=#{length(events)}")
-  ASM.Examples.Common.print_result_summary(result, label: "cursor_core")
+  ASM.Examples.Common.print_result_summary(result, label: "grok_core")
 
-  ASM.Examples.Common.assert_result_text_for_smoke!(config, result, "CURSOR_CORE_OK",
-    label: "cursor core result"
+  ASM.Examples.Common.assert_result_text_for_smoke!(config, result, "GROK_CORE_OK",
+    label: "grok core result"
   )
 after
   _ = ASM.stop_session(session)

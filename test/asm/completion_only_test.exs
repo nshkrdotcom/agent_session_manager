@@ -18,7 +18,7 @@ defmodule ASM.CompletionOnlyTest do
         assert ProviderFeatures.supports_common_feature?(provider, :completion_only)
       end
 
-      for provider <- [:amp, :antigravity, :cursor] do
+      for provider <- [:amp, :antigravity, :grok] do
         manifest = ProviderFeatures.common_feature!(provider, :completion_only)
 
         assert manifest.supported? == false
@@ -47,7 +47,7 @@ defmodule ASM.CompletionOnlyTest do
       for {provider, schema} <- [
             {:amp, Options.Amp.schema()},
             {:antigravity, Options.Antigravity.schema()},
-            {:cursor, Options.Cursor.schema()}
+            {:grok, Options.Grok.schema()}
           ] do
         assert {:error, %ASM.Error{} = error} =
                  Options.validate(
@@ -70,7 +70,7 @@ defmodule ASM.CompletionOnlyTest do
             {:antigravity, Options.Antigravity.schema()},
             {:claude, Options.Claude.schema()},
             {:codex, Options.Codex.schema()},
-            {:cursor, Options.Cursor.schema()}
+            {:grok, Options.Grok.schema()}
           ] do
         assert {:ok, validated} =
                  Options.validate([provider: provider, completion_only: false], schema)

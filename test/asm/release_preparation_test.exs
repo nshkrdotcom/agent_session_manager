@@ -4,7 +4,7 @@ defmodule ASM.ReleasePreparationTest do
   alias ASM.Provider
 
   @repo_root Path.expand("../..", __DIR__)
-  @expected_providers [:amp, :antigravity, :claude, :codex, :cursor]
+  @expected_providers [:amp, :antigravity, :claude, :codex, :grok]
 
   # Every assertion here used to name a patch version, so an ordinary release
   # left the suite red until someone edited this file — which teaches people to
@@ -42,7 +42,7 @@ defmodule ASM.ReleasePreparationTest do
     publish_deps = output |> String.trim() |> Base.decode64!() |> :erlang.binary_to_term()
 
     assert Keyword.fetch!(publish_deps, :cli_subprocess_core) == "~> 0.12.0"
-    refute Keyword.has_key?(publish_deps, :cursor_cli_sdk)
+    refute Keyword.has_key?(publish_deps, :grok_cli_sdk)
 
     refute inspect(publish_deps) =~ "path:"
     refute inspect(publish_deps) =~ "github:"

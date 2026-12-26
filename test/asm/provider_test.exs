@@ -16,25 +16,25 @@ defmodule ASM.ProviderTest do
     assert support.sdk_cli_env == "CODEX_PATH"
   end
 
-  test "cursor resolves with core and sdk lanes" do
-    assert :cursor in Provider.supported_providers()
-    assert {:ok, provider} = Provider.resolve("cursor")
+  test "grok resolves with core and sdk lanes" do
+    assert :grok in Provider.supported_providers()
+    assert {:ok, provider} = Provider.resolve("grok")
 
-    assert provider.name == :cursor
+    assert provider.name == :grok
     assert provider.display_name == "Grok CLI"
-    assert provider.core_profile == CliSubprocessCore.ProviderProfiles.Cursor
-    assert provider.sdk_runtime == CursorCliSdk.Runtime.CLI
-    assert provider.options_schema == ASM.Options.Cursor.schema()
+    assert provider.core_profile == CliSubprocessCore.ProviderProfiles.Grok
+    assert provider.sdk_runtime == GrokCliSdk.Runtime.CLI
+    assert provider.options_schema == ASM.Options.Grok.schema()
 
     support = Provider.example_support!(provider)
 
     assert support.cli_command == "grok"
-    assert support.cli_path_env == "CURSOR_CLI_PATH"
-    assert support.model_env == "ASM_CURSOR_MODEL"
-    assert support.sdk_app == :cursor_cli_sdk
-    assert support.sdk_repo_dir == "cursor_cli_sdk"
-    assert support.sdk_root_env == "CURSOR_CLI_SDK_ROOT"
-    assert support.sdk_cli_env == "CURSOR_CLI_PATH"
+    assert support.cli_path_env == "GROK_CLI_PATH"
+    assert support.model_env == "ASM_GROK_MODEL"
+    assert support.sdk_app == :grok_cli_sdk
+    assert support.sdk_repo_dir == "grok_cli_sdk"
+    assert support.sdk_root_env == "GROK_CLI_SDK_ROOT"
+    assert support.sdk_cli_env == "GROK_CLI_PATH"
   end
 
   test "example_support!/1 accepts a resolved provider struct" do

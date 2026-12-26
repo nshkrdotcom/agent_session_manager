@@ -8,10 +8,10 @@ and refreshes the optional provider SDK compatibility train:
 {:codex_sdk, "~> 0.19.0", optional: true}
 {:antigravity_cli_sdk, "~> 0.3.0", optional: true}
 {:amp_sdk, "~> 0.8.0", optional: true}
-{:cursor_cli_sdk, "~> 0.3.0", optional: true}
+{:grok_cli_sdk, "~> 0.3.0", optional: true}
 ```
 
-All five SDK releases share `cli_subprocess_core 0.7`. Cursor no longer needs
+All five SDK releases share `cli_subprocess_core 0.7`. Grok no longer needs
 the incompatibility caveat from the ASM 0.12 release. The provider SDKs remain
 optional consumer dependencies: ASM itself still depends only on Core and
 discovers installed SDK lanes at runtime.

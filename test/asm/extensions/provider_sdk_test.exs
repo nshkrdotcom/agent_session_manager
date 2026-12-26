@@ -29,13 +29,13 @@ defmodule ASM.Extensions.ProviderSDKTest do
   test "extensions/0 exposes the built-in provider-native namespaces" do
     extensions = ProviderSDK.extensions()
 
-    assert Enum.map(extensions, & &1.provider) == [:amp, :claude, :codex, :cursor]
+    assert Enum.map(extensions, & &1.provider) == [:amp, :claude, :codex, :grok]
 
     assert Enum.map(extensions, & &1.namespace) == [
              ASM.Extensions.ProviderSDK.Amp,
              ASM.Extensions.ProviderSDK.Claude,
              ASM.Extensions.ProviderSDK.Codex,
-             ASM.Extensions.ProviderSDK.Cursor
+             ASM.Extensions.ProviderSDK.Grok
            ]
   end
 
@@ -54,10 +54,10 @@ defmodule ASM.Extensions.ProviderSDKTest do
              :permission_callbacks
            ]
 
-    assert {:ok, cursor} = ProviderSDK.extension(:cursor)
-    assert cursor.namespace == ASM.Extensions.ProviderSDK.Cursor
-    assert cursor.native_capabilities == [:mcp, :plugins, :worktrees]
-    refute cursor.sdk_available?
+    assert {:ok, grok} = ProviderSDK.extension(:grok)
+    assert grok.namespace == ASM.Extensions.ProviderSDK.Grok
+    assert grok.native_capabilities == [:mcp, :plugins, :worktrees]
+    refute grok.sdk_available?
   end
 
   test "provider_extensions/1 resolves provider aliases and preserves kernel/provider split" do
@@ -116,9 +116,9 @@ defmodule ASM.Extensions.ProviderSDKTest do
     assert report.amp.namespaces == [ASM.Extensions.ProviderSDK.Amp]
     assert report.amp.native_capabilities == [:mcp, :permissions, :skills, :threads]
 
-    assert report.cursor.sdk_available? == false
-    assert report.cursor.namespaces == []
-    assert report.cursor.registered_namespaces == [ASM.Extensions.ProviderSDK.Cursor]
+    assert report.grok.sdk_available? == false
+    assert report.grok.namespaces == []
+    assert report.grok.registered_namespaces == [ASM.Extensions.ProviderSDK.Grok]
   end
 
   test "available?/1 reflects optional sdk loading without widening the kernel export list" do

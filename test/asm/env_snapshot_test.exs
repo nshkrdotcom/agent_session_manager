@@ -9,7 +9,7 @@ defmodule ASM.EnvSnapshotTest do
   alias ASM.EnvSnapshot
 
   test "keeps every provider auth env key" do
-    for provider <- [:claude, :codex, :amp, :antigravity, :cursor],
+    for provider <- [:claude, :codex, :amp, :antigravity, :grok],
         key <- ASM.RuntimeAuth.provider_auth_env_keys(provider) do
       assert EnvSnapshot.allowed?(key),
              "#{key} is read via the #{provider} auth registry but not allowed by the snapshot"
@@ -24,7 +24,7 @@ defmodule ASM.EnvSnapshotTest do
 
   test "keeps provider-namespaced variables" do
     for key <- ~w(ASM_CLAUDE_MODEL ASM_CODEX_MODEL CLAUDE_CLI_PATH CODEX_PATH
-                  OPENAI_API_KEY ANTHROPIC_API_KEY AMP_CLI_PATH CURSOR_MODEL
+                  OPENAI_API_KEY ANTHROPIC_API_KEY AMP_CLI_PATH GROK_MODEL
                   ANTIGRAVITY_LOG_FILE) do
       assert EnvSnapshot.allowed?(key)
     end

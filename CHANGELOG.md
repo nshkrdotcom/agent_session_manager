@@ -7,14 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.18.0] - 2026-12-25
 
+- Rename the Grok provider slot to `:grok`, the optional SDK app to
+  `:grok_cli_sdk`, and the CLI path environment variable to `GROK_CLI_PATH`.
 - Require CLI Subprocess Core 0.12.0 and follow the Grok CLI contract on the
-  `:cursor` provider slot. Bypass permission now emits `--always-approve`, and
-  the default Cursor-slot model is `grok-4.7`.
+  `:grok` provider slot. Bypass permission now emits `--always-approve`, and
+  the default Grok-slot model is `grok-4.7`.
 - Use a sibling Core checkout for local Mix when that checkout is present.
   Hex packaging still declares the Hex requirement.
-- Accept Cursor-slot `:reasoning_effort` and carry the resolved effort through
+- Accept Grok-slot `:reasoning_effort` and carry the resolved effort through
   the model payload to the Grok CLI.
-- Point the `:cursor` provider display name, example CLI command, and install
+- Point the `:grok` provider display name, example CLI command, and install
   docs at the Grok CLI.
 - Refresh the lockfile, including `earmark_parser` 1.4.49.
 
@@ -107,9 +109,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Document the compatible optional provider SDK train: Claude 0.20, Codex
-  0.19, Antigravity 0.3, Amp 0.8, and Cursor 0.3, all on
+  0.19, Antigravity 0.3, Amp 0.8, and Grok 0.3, all on
   `cli_subprocess_core ~> 0.7.0`.
-- Remove the obsolete Cursor/Core incompatibility warning while preserving
+- Remove the obsolete Grok/Core incompatibility warning while preserving
   ASM's narrow package boundary: provider SDKs remain optional and dynamically
   discovered rather than mandatory dependencies.
 
@@ -227,7 +229,7 @@ The package is Dialyzer- and Credo-clean with no ignore entries.
 
 - A total `:completion_only` common-feature manifest sourced from
   `CliSubprocessCore.ProviderFeatures`. Every provider schema now accepts the
-  option shape; Amp, Antigravity, and Cursor fail with an explicit typed
+  option shape; Amp, Antigravity, and Grok fail with an explicit typed
   capability error when it is requested.
 - Amp and Antigravity SDK-lane carriage for
   `:transport_headless_timeout_ms`, keeping finite transport orphan reaping
@@ -243,16 +245,16 @@ The package is Dialyzer- and Credo-clean with no ignore entries.
   provider-specific posture implementation in both Core and SDK lanes.
 - Refresh the documented optional SDK train to Amp 0.7.0 and Antigravity
   0.2.0.
-- Normalize Cursor to the same dynamically discovered optional-SDK boundary
+- Normalize Grok to the same dynamically discovered optional-SDK boundary
   used by Claude, Codex, Amp, and Antigravity. ASM no longer declares
-  `cursor_cli_sdk` as a package dependency or release prerequisite.
+  `grok_cli_sdk` as a package dependency or release prerequisite.
 
 ### Fixed
 
 - Elixir 1.20 compiler warnings caused by nil-after-atom clauses, an always-true
   atom check, and a redundant non-nil predicate.
-- Prevent the unsatisfiable published graph in which Cursor SDK 0.2 required
-  Core `~> 0.3.0` while ASM 0.12 required Core `~> 0.4.0`; Cursor core-lane
+- Prevent the unsatisfiable published graph in which Grok SDK 0.2 required
+  Core `~> 0.3.0` while ASM 0.12 required Core `~> 0.4.0`; Grok core-lane
   support remains available without the optional SDK.
 
 ## [0.11.0] - 2026-07-27
@@ -336,13 +338,13 @@ The package is Dialyzer- and Credo-clean with no ignore entries.
   schema inputs with model-specific validation delegated to
   `CliSubprocessCore.ModelRegistry`.
 - Provider/lane capability manifests with support states for Codex, Claude,
-  Amp, Cursor, and Antigravity, including explicit unsupported capability errors
-  for Codex-style host dynamic tools on Amp/Cursor/Antigravity.
-- Cursor Agent CLI is registered as a first-party ASM provider on the core
-  `cli_subprocess_core` lane, with Cursor options, permission mapping,
+  Amp, Grok, and Antigravity, including explicit unsupported capability errors
+  for Codex-style host dynamic tools on Amp/Grok/Antigravity.
+- Grok Agent CLI is registered as a first-party ASM provider on the core
+  `cli_subprocess_core` lane, with Grok options, permission mapping,
   extension metadata, examples, and live smoke tests.
-- Cursor SDK lane documentation now covers backend selection, strict
-  `ProviderSDK.Cursor` derivation, live examples, and endpoint publication
+- Grok SDK lane documentation now covers backend selection, strict
+  `ProviderSDK.Grok` derivation, live examples, and endpoint publication
   boundaries.
 - `ASM.HostTool` specs, requests, and responses plus ASM-local host-tool event
   kinds for Codex app-server dynamic tool request/response flows.
@@ -368,7 +370,7 @@ The package is Dialyzer- and Credo-clean with no ignore entries.
   example overview, and public documentation/assets; standardized the README
   on the centered 200px logo with GitHub and MIT badges.
 - Prepared the Hex candidate for Elixir `~> 1.19`,
-  `cli_subprocess_core ~> 0.2.0`, and `cursor_cli_sdk ~> 0.1.0`; the optional
+  `cli_subprocess_core ~> 0.2.0`, and `grok_cli_sdk ~> 0.1.0`; the optional
   SDK documentation now matches the prepared Claude 0.18 and Amp 0.6 lines.
 - Codex examples and provider guides now cover the current GPT-5.6 model IDs,
   the strict shared-registry Spark preview path, and the `codex_sdk` 0.17.0
@@ -383,7 +385,7 @@ The package is Dialyzer- and Credo-clean with no ignore entries.
 - Distributed test peers now preserve the local prepared dependency precedence
   instead of loading stale component-era beams from optional SDK build
   closures.
-- Runtime-only Cursor and Antigravity providers now return a bounded error when
+- Runtime-only Grok and Antigravity providers now return a bounded error when
   presented to the inference endpoint seam instead of raising a function-clause
   exception.
 - Codex app-server result projection now avoids duplicate final text when a
@@ -600,8 +602,8 @@ The package is Dialyzer- and Credo-clean with no ignore entries.
   - Status symbols: `◐` (running), `✓` (success), `✗` (failure), `●` (info)
   - Three tool output modes: `:summary`, `:preview`, `:full`
   - Clean text streaming with indentation and visual phase separation
-  - Automatic non-TTY fallback (no cursor control when piped)
-  - `Studio.ANSI` shared utility module for colors, cursor control, and symbols
+  - Automatic non-TTY fallback (no grok control when piped)
+  - `Studio.ANSI` shared utility module for colors, grok control, and symbols
   - `Studio.ToolSummary` per-tool summarization for bash, Read, Write, Edit, Glob, Grep, Task, WebFetch, WebSearch
 - New example: `rendering_studio.exs` demonstrating StudioRenderer with all three tool output modes
 - New guide section: StudioRenderer in `guides/rendering.md`
@@ -651,13 +653,13 @@ The package is Dialyzer- and Credo-clean with no ignore entries.
 - `MockSDK` gains `query/3` interface returning `Stream.resource` with `ClaudeAgentSDK.Message` emission, including tool_use content block handling and error scenarios
 - `codex_sdk` dependency updated from path ref to `~> 0.8.0` hex package
 - PubSub defaults are now configured per use (`PubSubSink` / `PubSub.event_callback`) and are no longer exposed as global `AgentSessionManager.Config` keys
-- `FileSink` ANSI strip regex extended to also remove cursor control sequences (`\r`, `\e[2K`, `\e[NA`)
+- `FileSink` ANSI strip regex extended to also remove grok control sequences (`\r`, `\e[2K`, `\e[NA`)
 - Execution timeout propagated to underlying SDK options: Amp (`stream_timeout_ms`) and Claude (`timeout_ms`) with configurable fallback
 - Unbounded/infinite timeout support across all adapters with 7-day (604,800,000 ms) emergency cap to prevent runaway processes
 - Codex adapter `sdk_opts` selective merge filtering against target module keys (supports both atom and string keys)
 - Codex adapter extracts confirmed model names and reasoning effort from thread metadata events
 - Amp adapter includes model state in execution context
-- Ash query filtering enhancements: `min_tokens` filter, `since`/`until` temporal filtering, multi-status filtering, strict limit validation, improved cursor pagination
+- Ash query filtering enhancements: `min_tokens` filter, `since`/`until` temporal filtering, multi-status filtering, strict limit validation, improved grok pagination
 - All adapters (Shell, Ecto, Ash) use dynamic configuration from `Config` module
 - `RetentionPolicy` pulls defaults from central Config
 - `ConcurrencyLimiter` uses configurable parallel session limits from Config
@@ -674,7 +676,7 @@ The package is Dialyzer- and Credo-clean with no ignore entries.
 
 ### Fixed
 
-- **Cursor pagination correctness (C-1)** -- cursor tokens are decoded and applied via keyset filters with explicit ordering validation; invalid cursors return structured errors instead of silently repeating page 1
+- **Grok pagination correctness (C-1)** -- grok tokens are decoded and applied via keyset filters with explicit ordering validation; invalid groks return structured errors instead of silently repeating page 1
 - **`delete_session/2` and hard-delete cascade safety (C-2, C-5)** -- session/run/event deletion paths are transactional and delete dependent rows deterministically to prevent orphaned records
 - **Event persistence error handling (C-3)** -- `EventPipeline` persistence failures are surfaced to callers and SessionManager callback/store interactions are protected from teardown crashes
 - **Ecto insert crash path (C-4)** -- bang inserts in GenServer call paths replaced with safe insert + rollback handling to avoid store process crashes
@@ -706,7 +708,7 @@ See `guides/migrating_to_v0.8.md` for migration details.
 - Add `interactive_interrupt.exs` and `shell_exec.exs` to `run_all.sh` automated test suite
 - Update `README.md` and persistence overview with per-event persistence and `flush/2` finalization details
 - Document V2 migration prerequisites + V3 foreign-key migration expectations for SQLite and PostgreSQL flows
-- Document cursor semantics/order requirements, SessionStore ref shapes (`pid` vs `{Module, context}`), and optional SDK dependency behavior
+- Document grok semantics/order requirements, SessionStore ref shapes (`pid` vs `{Module, context}`), and optional SDK dependency behavior
 - Update `examples/README.md` with all persistence adapter and query/maintenance examples
 - Rewrite `guides/event_schema_versioning.md` for strict-only contract (no backward-compatible defaults)
 - Document structured `provider_error` propagation, stderr truncation limits, and failure-event payload semantics across `README.md`, `guides/error_handling.md`, `guides/events_and_streaming.md`, and related rendering/streaming guides
@@ -789,11 +791,11 @@ See `guides/migrating_to_v0.8.md` for migration details.
   - `:accept_edits` and `:plan` are Claude-specific; no-op on Codex and Amp adapters
   - All three adapters accept `:permission_mode` option on `start_link/1`
   - ClaudeAdapter `execute_with_agent_sdk` now forwards built SDK options through `query/3` (was `%{}`)
-- **Long-poll cursor reads** via optional `wait_timeout_ms` parameter on `SessionStore.get_events/3`
+- **Long-poll grok reads** via optional `wait_timeout_ms` parameter on `SessionStore.get_events/3`
   - `InMemorySessionStore` implements deferred-reply long-poll using `GenServer.reply/2` without blocking the server loop
   - `SessionManager.stream_session_events/3` forwards `wait_timeout_ms` to the store, eliminating busy polling when supported
   - Stores that do not support `wait_timeout_ms` ignore it and fall back to immediate return
-  - `cursor_wait_follow.exs` live example demonstrating long-poll follow
+  - `grok_wait_follow.exs` live example demonstrating long-poll follow
 - **Adapter event metadata persistence** in `SessionManager.handle_adapter_event/4`
   - Adapter-provided `DateTime` timestamps stored in `Event.timestamp` instead of `DateTime.utc_now()`
   - Adapter-provided `metadata` map merged into `Event.metadata`
@@ -835,7 +837,7 @@ See `guides/migrating_to_v0.8.md` for migration details.
   - Automatic slot release on completion, failure, cancellation, and task crash
 - **Durable subscriptions** with gap-safe backfill + live delivery in `SessionServer`
   - `subscribe/2` with `from_sequence:` replays stored events then follows live appends
-  - Cursor-based resumption after disconnect: re-subscribe with `last_seen_seq + 1`
+  - Grok-based resumption after disconnect: re-subscribe with `last_seen_seq + 1`
 - **Transcript caching** in `SessionServer` using `TranscriptBuilder.update_from_store/3` for incremental updates
   - Cache reduces store reads from O(total_events) to O(new_events) per run
   - Invalidated on error; correctness does not depend on cache
@@ -843,7 +845,7 @@ See `guides/migrating_to_v0.8.md` for migration details.
   - `run:enqueued`, `run:started`, `run:completed`, `run:crashed`, `drain:complete`
 - **ConcurrencyLimiter and ControlOperations integration** with `SessionServer` via `:limiter` and `:control_ops` options
   - Crash-safe acquire/release and cancellation routing through the runtime layer
-- New examples: `cursor_wait_follow.exs`, `routing_v2.exs`, `policy_v2.exs`, `session_concurrency.exs`
+- New examples: `grok_wait_follow.exs`, `routing_v2.exs`, `policy_v2.exs`, `session_concurrency.exs`
 - New guide: `guides/advanced_patterns.md` covering cross-feature integration patterns
 
 ### Fixed
@@ -867,7 +869,7 @@ See `guides/migrating_to_v0.8.md` for migration details.
 - Add multi-slot worked example and transcript caching section to `guides/session_server_runtime.md`
 - Add new Phase 2 examples to `guides/live_examples.md`
 - Add `guides/advanced_patterns.md` covering routing + policies, SessionServer + subscriptions + workspace, stickiness + continuity, and policy + workspace + artifacts
-- Update `guides/cursor_streaming_and_migration.md` with long-poll reference implementation
+- Update `guides/grok_streaming_and_migration.md` with long-poll reference implementation
 - Update `guides/session_continuity.md` with continuation modes, token-aware truncation, and per-provider handles
 - Update `guides/workspace_snapshots.md` with artifact store, untracked file support, and ignore rules
 - Update `guides/provider_routing.md` with weighted routing, stickiness, circuit breaker, and routing telemetry
@@ -900,11 +902,11 @@ See `guides/migrating_to_v0.8.md` for migration details.
   - Streaming execution, tool call handling, and cancel support via transport close
   - Amp SDK message types mapped to canonical normalized events
   - `amp_direct.exs` example demonstrating threads, permissions, MCP, and modes
-- **Cursor-backed event streaming** with durable per-session sequence numbers
+- **Grok-backed event streaming** with durable per-session sequence numbers
   - `append_event_with_sequence/2` and `get_latest_sequence/2` callbacks on the `SessionStore` port
-  - `:after` and `:before` cursor filters on `get_events/3` for sequence-based pagination
+  - `:after` and `:before` grok filters on `get_events/3` for sequence-based pagination
   - `SessionManager.stream_session_events/3` for resumable follow/poll consumption across reconnects
-  - `cursor_pagination.exs` and `cursor_follow_stream.exs` live provider examples
+  - `grok_pagination.exs` and `grok_follow_stream.exs` live provider examples
 - **Session continuity** with provider-agnostic transcript reconstruction
   - `Transcript` struct and `TranscriptBuilder` with `from_events/2`, `from_store/3`, and `update_from_store/2`
   - Sequence-based ordering with timestamp and deterministic tie-breaker fallbacks
@@ -941,7 +943,7 @@ See `guides/migrating_to_v0.8.md` for migration details.
   - Strict sequential execution (MVP constraint: `max_concurrent_runs` must be `1`)
   - `RunQueue` pure FIFO data structure with enqueue/dequeue/remove and max size enforcement
   - Queued run cancellation marks `:cancelled` in store with `:run_cancelled` event without reaching adapter
-  - Store-backed subscriptions delivering `{:session_event, session_id, event}` with `from_sequence` cursor replay, `run_id` filtering, and `type` filtering
+  - Store-backed subscriptions delivering `{:session_event, session_id, event}` with `from_sequence` grok replay, `run_id` filtering, and `type` filtering
   - Optional `ConcurrencyLimiter` integration via `:limiter` option for run slot acquire/release
   - Task crash handling via `Process.monitor` with automatic limiter release and awaiter notification
 - **SessionSupervisor** with `DynamicSupervisor` and `Registry` child tree for per-session process lifecycle
@@ -965,17 +967,17 @@ See `guides/migrating_to_v0.8.md` for migration details.
 
 ### Documentation
 
-- Add `guides/cursor_streaming_and_migration.md` with migration checklist for custom stores
+- Add `guides/grok_streaming_and_migration.md` with migration checklist for custom stores
 - Add `guides/session_continuity.md` and `guides/workspace_snapshots.md`
 - Add `guides/provider_routing.md` and `guides/policy_enforcement.md`
 - Add `guides/session_server_runtime.md` and `guides/session_server_subscriptions.md`
 - Update `guides/architecture.md` module map with all new subsystems (routing, policy, workspace, runtime)
 - Update `guides/concurrency.md` with runtime limiter integration
-- Update `guides/events_and_streaming.md` with cursor APIs and workspace/policy event types
+- Update `guides/events_and_streaming.md` with grok APIs and workspace/policy event types
 - Update `guides/sessions_and_runs.md` with feature options and sequence assignment
 - Update `guides/live_examples.md` with all new example scripts
 - Update `guides/provider_adapters.md` with AmpAdapter documentation
-- Update `README.md` with SessionServer usage, cursor streaming, continuity, workspace, routing, and policy sections
+- Update `README.md` with SessionServer usage, grok streaming, continuity, workspace, routing, and policy sections
 - Update `examples/README.md` for three-provider support and all new examples
 - Add Routing, Policy, Runtime, and Workspace modules to HexDocs group listings and extras menu
 - Bump installation snippets in `README.md` and `guides/getting_started.md` to `~> 0.5.0`
@@ -991,7 +993,7 @@ See `guides/migrating_to_v0.8.md` for migration details.
 - Normalize `ControlOperations.interrupt/2` to use provider `cancel/2` semantics, avoiding unsafe provider-specific interrupt calls
 - Remove `Process.whereis` check-then-act dispatch race in `ProviderAdapter` and use call-first fallback behavior on `:noproc`
 - Replace dynamic atom creation in core deserialization paths with safe existing-atom conversion via shared serialization utilities
-- Expand `Core.Error` taxonomy for stream/state mismatch cases (`:stream_closed`, `:context_mismatch`, `:invalid_cursor`, `:session_mismatch`, `:run_mismatch`)
+- Expand `Core.Error` taxonomy for stream/state mismatch cases (`:stream_closed`, `:context_mismatch`, `:invalid_grok`, `:session_mismatch`, `:run_mismatch`)
 
 ### Added
 

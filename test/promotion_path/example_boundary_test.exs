@@ -10,7 +10,7 @@ defmodule PromotionPath.ExampleBoundaryTest do
     AmpSdk,
     ClaudeAgentSDK,
     Codex,
-    CursorCliSdk
+    GrokCliSdk
   ]
 
   test "ASM-only promotion examples do not reference provider SDK modules" do
@@ -33,7 +33,7 @@ defmodule PromotionPath.ExampleBoundaryTest do
   test "AST boundary helper catches imports, requires, remote calls, and apply dispatch" do
     source = """
     defmodule BadPromotionExample do
-      import CursorCliSdk
+      import GrokCliSdk
       require ClaudeAgentSDK
 
       def remote, do: Codex.query("prompt")
@@ -41,7 +41,7 @@ defmodule PromotionPath.ExampleBoundaryTest do
 
       defmacro macro_remote do
         quote do
-          CursorCliSdk.run("prompt")
+          GrokCliSdk.run("prompt")
         end
       end
     end
@@ -49,11 +49,11 @@ defmodule PromotionPath.ExampleBoundaryTest do
 
     violations = forbidden_references(source, @forbidden_sdk_modules)
 
-    assert Enum.any?(violations, &match?(%{kind: :import, module: CursorCliSdk}, &1))
+    assert Enum.any?(violations, &match?(%{kind: :import, module: GrokCliSdk}, &1))
     assert Enum.any?(violations, &match?(%{kind: :require, module: ClaudeAgentSDK}, &1))
     assert Enum.any?(violations, &match?(%{kind: :remote_call, module: Codex}, &1))
     assert Enum.any?(violations, &match?(%{kind: :apply, module: AmpSdk}, &1))
-    assert Enum.any?(violations, &match?(%{kind: :remote_call, module: CursorCliSdk}, &1))
+    assert Enum.any?(violations, &match?(%{kind: :remote_call, module: GrokCliSdk}, &1))
   end
 
   test "promotion path files are present for core and sdk-backed modes" do

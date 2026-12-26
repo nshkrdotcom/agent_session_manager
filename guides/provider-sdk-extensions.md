@@ -83,7 +83,7 @@ Current built-in namespaces:
 - `ASM.Extensions.ProviderSDK.Amp`
 - `ASM.Extensions.ProviderSDK.Claude`
 - `ASM.Extensions.ProviderSDK.Codex`
-- `ASM.Extensions.ProviderSDK.Cursor`
+- `ASM.Extensions.ProviderSDK.Grok`
 
 These root modules are the namespace anchors for optional provider-native
 helpers.
@@ -94,8 +94,8 @@ but it does not currently register an
 uses `AntigravityCliSdk.Runtime.CLI`, and direct SDK ownership remains in the
 `antigravity_cli_sdk` package.
 
-`ASM.Extensions.ProviderSDK.Cursor` is backed by `cursor_cli_sdk` when that
-dependency is present. Cursor also keeps the common core lane through
+`ASM.Extensions.ProviderSDK.Grok` is backed by `grok_cli_sdk` when that
+dependency is present. Grok also keeps the common core lane through
 `cli_subprocess_core`.
 
 Activation-aware discovery follows a separate rule:
@@ -108,14 +108,14 @@ Activation-aware discovery follows a separate rule:
 - `available_provider_extensions/1` reports the active native-extension subset
   for one provider
 - `provider_report/1` and `capability_report/0` always include all ASM
-  providers, including Cursor, Amp, and Antigravity, and show whether
+  providers, including Grok, Amp, and Antigravity, and show whether
   each provider SDK runtime is available plus any active native namespace
   inventory
 - `registered_namespaces` and `registered_extensions` keep the static catalog
   visible even when a provider currently composes only through the common
   surface
-- Cursor and Amp start with strict derivation helpers. They still have
-  explicit namespaces so Cursor mode/MCP/plugin settings and Amp
+- Grok and Amp start with strict derivation helpers. They still have
+  explicit namespaces so Grok mode/MCP/plugin settings and Amp
   permissions/MCP/skills have one provider-native home.
   Amp derivation forwards both `:transport_timeout_ms` as
   `:stream_timeout_ms` and the independent
@@ -257,13 +257,13 @@ with a `.codex` artifact. Keep ASM's Codex bridge on `:default` or `:bypass`,
 or use `codex_sdk` directly when you explicitly need provider-native
 workspace-write behavior.
 
-Cursor exposes the same strict derivation shape for `cursor_cli_sdk`:
+Grok exposes the same strict derivation shape for `grok_cli_sdk`:
 
 ```elixir
-alias ASM.Extensions.ProviderSDK.Cursor
+alias ASM.Extensions.ProviderSDK.Grok
 
 asm_common = [
-  provider: :cursor,
+  provider: :grok,
   model: "grok-4.7",
   cwd: File.cwd!(),
   execution_surface: [surface_kind: :local_subprocess]
@@ -272,18 +272,18 @@ asm_common = [
 native_overrides = [
   mode: :ask,
   approve_mcps: true,
-  plugin_dirs: ["priv/cursor/plugins"]
+  plugin_dirs: ["priv/grok/plugins"]
 ]
 
-{:ok, cursor_options} =
-  Cursor.derive_options(asm_common, native_overrides: native_overrides)
+{:ok, grok_options} =
+  Grok.derive_options(asm_common, native_overrides: native_overrides)
 ```
 
-The resulting struct is `%CursorCliSdk.Options{}`. The SDK lane uses
-`CursorCliSdk.Runtime.CLI`; the core lane remains
-`CliSubprocessCore.ProviderProfiles.Cursor`.
+The resulting struct is `%GrokCliSdk.Options{}`. The SDK lane uses
+`GrokCliSdk.Runtime.CLI`; the core lane remains
+`CliSubprocessCore.ProviderProfiles.Grok`.
 
-Cursor-native settings such as `:mode`, `:sandbox`, `:approve_mcps`, worktree
+Grok-native settings such as `:mode`, `:sandbox`, `:approve_mcps`, worktree
 controls, plugin dirs, and headers belong in `native_overrides`. ASM-derived
 fields such as `:model`, `:cwd`, `:execution_surface`, `:timeout_ms`, and
 launch auth placement stay in ASM config.
@@ -313,7 +313,7 @@ launch auth placement stay in ASM config.
 - the Codex bridge is intentionally useful at the app-server entry seam; ASM
   only promotes host dynamic tools into the backend, while the broader
   app-server, MCP, realtime, and voice APIs remain in `codex_sdk`
-- the Cursor bridge derives `CursorCliSdk.Options`; Cursor-native settings
+- the Grok bridge derives `GrokCliSdk.Options`; Grok-native settings
   stay in `native_overrides`
 
 ## Current Native Capability Inventory
@@ -339,7 +339,7 @@ Amp namespace:
 - `:skills`
 - `:threads`
 
-Cursor namespace:
+Grok namespace:
 
 - `:mcp`
 - `:plugins`

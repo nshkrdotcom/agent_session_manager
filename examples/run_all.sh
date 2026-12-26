@@ -13,7 +13,7 @@ declare -A PROVIDER_SPECIFIC_EXAMPLE=(
   [antigravity]="provider_antigravity_core_stream.exs"
   [claude]="provider_claude_control_client.exs"
   [codex]="provider_codex_app_server.exs"
-  [cursor]="provider_cursor_core_stream.exs"
+  [grok]="provider_grok_core_stream.exs"
 )
 
 usage() {
@@ -28,7 +28,7 @@ Usage:
   ./examples/run_all.sh --provider codex --ollama --ollama-model gpt-oss:20b
   ./examples/run_all.sh --provider claude --provider codex --ollama --ollama-model llama3.2
   ./examples/run_all.sh --provider claude --provider antigravity
-  ./examples/run_all.sh --provider cursor --model grok-4.7 --effort low
+  ./examples/run_all.sh --provider grok --model grok-4.7 --effort low
   ./examples/run_all.sh --provider antigravity
   ./examples/run_all.sh --provider amp --lane sdk --sdk-root ../amp_sdk
   ./examples/run_all.sh --provider codex --ssh-host example.internal
@@ -102,7 +102,7 @@ for raw in "${providers[@]}"; do
     provider="${provider// /}"
 
     case "$provider" in
-      claude|codex|amp|cursor|antigravity)
+      claude|codex|amp|grok|antigravity)
         if [[ -z "${seen[$provider]:-}" ]]; then
           seen["$provider"]=1
           selected_providers+=("$provider")

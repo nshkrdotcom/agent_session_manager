@@ -4,7 +4,7 @@ These examples cover two surfaces:
 
 - three provider-agnostic live examples on ASM's common API
 - one offline inference-endpoint publication proof
-- nine provider-focused examples covering SDK-native surfaces, Cursor's core
+- nine provider-focused examples covering SDK-native surfaces, Grok's core
   and SDK provider paths, and Antigravity's core provider path
 
 Nothing runs by default. The live CLI examples require `--provider`.
@@ -27,10 +27,10 @@ Nothing runs by default. The live CLI examples require `--provider`.
   control-client bridge
 - `provider_codex_app_server.exs`: `ASM.Extensions.ProviderSDK.Codex`
   app-server bridge
-- `provider_cursor_core_stream.exs`: Grok CLI through ASM's core
-  `cli_subprocess_core` lane on the `:cursor` slot
-- `provider_cursor_sdk_stream.exs`: Grok CLI through ASM's SDK lane
-  backed by `cursor_cli_sdk`
+- `provider_grok_core_stream.exs`: Grok CLI through ASM's core
+  `cli_subprocess_core` lane on the `:grok` slot
+- `provider_grok_sdk_stream.exs`: Grok CLI through ASM's SDK lane
+  backed by `grok_cli_sdk`
 - `promotion_path/README.md`: promotion-path hub for ASM core lane,
   SDK-backed lane, SDK-direct ownership links, and inference
   ASM adapter examples
@@ -74,7 +74,7 @@ Examples:
 - Claude: `:bypass` -> `:bypass_permissions` -> `--permission-mode bypassPermissions`
 - Codex: `:bypass` -> `:yolo` -> `--dangerously-bypass-approvals-and-sandbox`
 - Amp: `:bypass` -> `:dangerously_allow_all` -> `--dangerously-allow-all`
-- Cursor: `:bypass` -> `:bypass` -> `--always-approve`
+- Grok: `:bypass` -> `:bypass` -> `--always-approve`
 - Antigravity: `:bypass` -> `:bypass` -> `--dangerously-skip-permissions`
 
 ## Common Ollama Surface
@@ -97,7 +97,7 @@ Supported:
 Unsupported:
 
 - Amp
-- Cursor
+- Grok
 - Antigravity
 
 `run_all.sh` rejects `--ollama*` flags immediately for unsupported providers.
@@ -130,12 +130,12 @@ mix run --no-start examples/inference_endpoint_http.exs -- --provider amp --stre
 mix run --no-start examples/live_query.exs -- --provider claude --ollama --model haiku --ollama-model llama3.2
 mix run --no-start examples/live_query.exs -- --provider codex --ollama --ollama-model gpt-oss:20b
 mix run --no-start examples/live_query.exs -- --provider amp --lane sdk --sdk-root ../amp_sdk
-mix run --no-start examples/live_query.exs -- --provider cursor
+mix run --no-start examples/live_query.exs -- --provider grok
 mix run --no-start examples/live_query.exs -- --provider antigravity
 mix run --no-start examples/live_query.exs -- --provider antigravity --lane sdk --sdk-root ../antigravity_cli_sdk
 mix run --no-start examples/provider_antigravity_core_stream.exs -- --provider antigravity
-mix run --no-start examples/provider_cursor_core_stream.exs -- --provider cursor --model grok-4.7 --effort low
-mix run --no-start examples/provider_cursor_sdk_stream.exs -- --provider cursor --lane sdk --model grok-4.7 --effort low
+mix run --no-start examples/provider_grok_core_stream.exs -- --provider grok --model grok-4.7 --effort low
+mix run --no-start examples/provider_grok_sdk_stream.exs -- --provider grok --lane sdk --model grok-4.7 --effort low
 mix run --no-start examples/live_query.exs -- --provider codex --ssh-host example.internal
 mix run --no-start examples/live_query.exs -- --provider codex --ssh-host example.internal --danger-full-access
 mix run --no-start examples/live_query.exs -- --provider claude --ssh-host builder@example.internal --ssh-port 2222
@@ -178,7 +178,7 @@ instead of blocking on password or connection prompts.
 ./examples/run_all.sh --provider codex --ollama --ollama-model gpt-oss:20b
 ./examples/run_all.sh --provider claude --provider codex --ollama --ollama-model llama3.2
 ./examples/run_all.sh --provider amp --lane sdk --sdk-root ../amp_sdk
-./examples/run_all.sh --provider cursor --model grok-4.7 --effort low
+./examples/run_all.sh --provider grok --model grok-4.7 --effort low
 ./examples/run_all.sh --provider antigravity
 ./examples/run_all.sh --provider antigravity --lane sdk --sdk-root ../antigravity_cli_sdk
 ./examples/run_all.sh --provider codex --ssh-host example.internal

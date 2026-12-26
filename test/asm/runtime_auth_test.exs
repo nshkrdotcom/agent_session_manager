@@ -541,7 +541,7 @@ defmodule ASM.RuntimeAuthTest do
     }
 
     with_env(env, fn ->
-      for provider <- [:codex, :claude, :antigravity, :amp, :cursor] do
+      for provider <- [:codex, :claude, :antigravity, :amp, :grok] do
         assert {:error, error} =
                  ASM.RuntimeAuth.new("runtime-auth-env-missing-" <> to_string(provider), provider,
                    runtime_auth_mode: :governed,

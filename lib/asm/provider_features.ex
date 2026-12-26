@@ -435,7 +435,7 @@ defmodule ASM.ProviderFeatures do
     }
   end
 
-  defp capability_map(:cursor, lane) do
+  defp capability_map(:grok, lane) do
     %{
       app_server: unsupported(lane),
       host_tools: unsupported(lane),

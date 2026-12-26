@@ -34,7 +34,7 @@ defmodule ASM.RunAllTest do
                [
                  "examples/run_all.sh",
                  "--provider",
-                 "codex,amp,cursor,antigravity",
+                 "codex,amp,grok,antigravity",
                  "--foo",
                  "bar"
                ],
@@ -47,8 +47,8 @@ defmodule ASM.RunAllTest do
     assert String.contains?(output, "== provider_codex_app_server.exs provider=codex ==")
     assert String.contains?(output, "== live_query.exs provider=amp ==")
     assert String.contains?(output, "== provider_amp_sdk_stream.exs provider=amp ==")
-    assert String.contains?(output, "== live_query.exs provider=cursor ==")
-    assert String.contains?(output, "== provider_cursor_core_stream.exs provider=cursor ==")
+    assert String.contains?(output, "== live_query.exs provider=grok ==")
+    assert String.contains?(output, "== provider_grok_core_stream.exs provider=grok ==")
     assert String.contains?(output, "== live_query.exs provider=antigravity ==")
 
     assert String.contains?(
@@ -68,7 +68,7 @@ defmodule ASM.RunAllTest do
 
     assert String.contains?(
              output,
-             "run --no-start examples/provider_cursor_core_stream.exs -- --provider cursor --foo bar"
+             "run --no-start examples/provider_grok_core_stream.exs -- --provider grok --foo bar"
            )
 
     assert String.contains?(

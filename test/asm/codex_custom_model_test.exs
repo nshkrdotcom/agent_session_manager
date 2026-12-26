@@ -13,7 +13,7 @@ defmodule ASM.CodexCustomModelTest do
   use ExUnit.Case, async: true
 
   alias ASM.Options
-  alias ASM.Options.{Amp, Antigravity, Codex, Cursor}
+  alias ASM.Options.{Amp, Antigravity, Codex, Grok}
 
   describe "finalize_provider_opts/3 model resolution" do
     test "GPT-6.2 Sol resolves strictly and supplies the shared default" do
@@ -143,7 +143,7 @@ defmodule ASM.CodexCustomModelTest do
             {Codex, :codex},
             {Amp, :amp},
             {Antigravity, :antigravity},
-            {Cursor, :cursor}
+            {Grok, :grok}
           ] do
         assert Keyword.has_key?(provider_mod.schema(), :allow_unknown_model),
                "expected #{inspect(provider)} provider schema to declare allow_unknown_model"

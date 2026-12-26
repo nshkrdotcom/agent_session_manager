@@ -739,16 +739,16 @@ unless Code.ensure_loaded?(AntigravityCliSdk.Options) do
   end
 end
 
-unless Code.ensure_loaded?(CursorCliSdk) do
-  defmodule CursorCliSdk do
+unless Code.ensure_loaded?(GrokCliSdk) do
+  defmodule GrokCliSdk do
     @moduledoc false
 
     use Boundary, check: [in: false, out: false]
   end
 end
 
-unless Code.ensure_loaded?(CursorCliSdk.Options) do
-  defmodule CursorCliSdk.Options do
+unless Code.ensure_loaded?(GrokCliSdk.Options) do
+  defmodule GrokCliSdk.Options do
     @moduledoc false
 
     defstruct execution_surface: nil,
@@ -785,14 +785,14 @@ unless Code.ensure_loaded?(CursorCliSdk.Options) do
   end
 end
 
-unless Code.ensure_loaded?(CursorCliSdk.Runtime.CLI) do
-  defmodule CursorCliSdk.Runtime.CLI do
+unless Code.ensure_loaded?(GrokCliSdk.Runtime.CLI) do
+  defmodule GrokCliSdk.Runtime.CLI do
     @moduledoc false
 
-    alias CliSubprocessCore.ProviderProfiles.Cursor
+    alias CliSubprocessCore.ProviderProfiles.Grok
 
     def capabilities do
-      Cursor.capabilities()
+      Grok.capabilities()
     end
   end
 end

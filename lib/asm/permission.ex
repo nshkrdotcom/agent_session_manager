@@ -18,7 +18,7 @@ defmodule ASM.Permission do
           | :claude
           | :codex
           | :codex_exec
-          | :cursor
+          | :grok
           | :shell
           | atom()
   @type normalized_mode :: :default | :auto | :bypass | :plan
@@ -155,7 +155,7 @@ defmodule ASM.Permission do
     }
   end
 
-  defp provider_mode_map(:cursor) do
+  defp provider_mode_map(:grok) do
     %{
       default: %{normalized: :default, native: :default},
       bypass: %{normalized: :bypass, native: :bypass},

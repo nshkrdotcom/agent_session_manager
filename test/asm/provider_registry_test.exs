@@ -21,7 +21,7 @@ defmodule ASM.ProviderRegistryTest do
     assert {:ok, :claude} = ProviderRegistry.core_profile_id(:claude)
     assert {:ok, :codex} = ProviderRegistry.core_profile_id(:codex)
     assert {:ok, :amp} = ProviderRegistry.core_profile_id(:amp)
-    assert {:ok, :cursor} = ProviderRegistry.core_profile_id(:cursor)
+    assert {:ok, :grok} = ProviderRegistry.core_profile_id(:grok)
     assert {:ok, :antigravity} = ProviderRegistry.core_profile_id(:antigravity)
     assert {:error, _error} = ProviderRegistry.core_profile_id(:gemini)
   end
@@ -36,18 +36,18 @@ defmodule ASM.ProviderRegistryTest do
     assert info.sdk_runtime == Codex.Runtime.Exec
   end
 
-  test "cursor exposes core and sdk lanes after cursor_cli_sdk is wired in Phase 3" do
+  test "grok exposes core and sdk lanes after grok_cli_sdk is wired in Phase 3" do
     put_runtime_loader(fn
-      CursorCliSdk.Runtime.CLI -> true
+      GrokCliSdk.Runtime.CLI -> true
       runtime -> Code.ensure_loaded?(runtime)
     end)
 
-    assert {:ok, info} = ProviderRegistry.provider_info(:cursor)
+    assert {:ok, info} = ProviderRegistry.provider_info(:grok)
 
-    assert info.provider.name == :cursor
-    assert info.core_profile_id == :cursor
-    assert info.core_profile == CliSubprocessCore.ProviderProfiles.Cursor
-    assert info.sdk_runtime == CursorCliSdk.Runtime.CLI
+    assert info.provider.name == :grok
+    assert info.core_profile_id == :grok
+    assert info.core_profile == CliSubprocessCore.ProviderProfiles.Grok
+    assert info.sdk_runtime == GrokCliSdk.Runtime.CLI
     assert info.sdk_available? == true
     assert info.available_lanes == [:core, :sdk]
   end

@@ -153,7 +153,7 @@ defmodule ASM.Options do
     "ANTHROPIC_",
     "CLAUDE_",
     "CODEX_",
-    "CURSOR_",
+    "GROK_",
     "XAI_",
     "ANTIGRAVITY_",
     "OPENAI_",

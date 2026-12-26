@@ -227,7 +227,7 @@ defmodule ASM.InferenceEndpointTest do
   end
 
   test "runtime-only providers are rejected at the inference endpoint seam" do
-    for provider <- [:cursor, :antigravity] do
+    for provider <- [:grok, :antigravity] do
       assert {:error, {:unsupported_endpoint_provider, ^provider}} =
                InferenceEndpoint.ensure_endpoint(
                  request(provider, "runtime-only-model"),

@@ -14,7 +14,7 @@ defmodule ASM.ProviderBackend.SDK do
 
   @claude_options_module :"Elixir.ClaudeAgentSDK.Options"
   @amp_options_module :"Elixir.AmpSdk.Types.Options"
-  @cursor_options_module :"Elixir.CursorCliSdk.Options"
+  @grok_options_module :"Elixir.GrokCliSdk.Options"
   @antigravity_options_module :"Elixir.AntigravityCliSdk.Options"
   @codex_module :"Elixir.Codex"
   @codex_options_module :"Elixir.Codex.Options"
@@ -178,28 +178,28 @@ defmodule ASM.ProviderBackend.SDK do
     end
   end
 
-  defp build_start_opts(%Provider{name: :cursor, sdk_runtime: runtime}, config) do
+  defp build_start_opts(%Provider{name: :grok, sdk_runtime: runtime}, config) do
     execution_surface = Map.fetch!(config, :execution_surface)
 
     with {:ok, provider_opts} <-
            Options.finalize_provider_opts(
-             :cursor,
+             :grok,
              effective_provider_opts(config, Map.get(config, :execution_config))
            ),
-         :ok <- RuntimeAuth.authorize_governed_provider_runtime(:cursor, config, provider_opts),
+         :ok <- RuntimeAuth.authorize_governed_provider_runtime(:grok, config, provider_opts),
          config = Map.put(config, :provider_opts, provider_opts),
          model_payload = Keyword.fetch!(provider_opts, :model_payload),
          {:ok, options} <-
            new_sdk_struct(
-             @cursor_options_module,
-             cursor_option_attrs(config, model_payload, execution_surface),
-             "cursor"
+             @grok_options_module,
+             grok_option_attrs(config, model_payload, execution_surface),
+             "grok"
            ) do
       {:ok,
        sdk_start_opts(runtime, config,
          prompt: Map.fetch!(config, :prompt),
          options: options,
-         metadata: %{lane: :sdk, asm_provider: :cursor}
+         metadata: %{lane: :sdk, asm_provider: :grok}
        )}
     end
   end
@@ -561,7 +561,7 @@ defmodule ASM.ProviderBackend.SDK do
     |> drop_nil_values()
   end
 
-  defp cursor_option_attrs(config, model_payload, execution_surface) do
+  defp grok_option_attrs(config, model_payload, execution_surface) do
     [
       execution_surface: execution_surface,
       model_payload: model_payload,
@@ -578,7 +578,7 @@ defmodule ASM.ProviderBackend.SDK do
       plugin_dirs: kw(config, :plugin_dirs, []),
       headers: kw(config, :headers, []),
       resume: continuation_resume_id(config),
-      continue: cursor_continue?(config),
+      continue: grok_continue?(config),
       timeout_ms: kw(config, :transport_timeout_ms),
       max_stderr_buffer_bytes: kw(config, :max_stderr_buffer_bytes)
     ]
@@ -826,8 +826,8 @@ defmodule ASM.ProviderBackend.SDK do
   defp amp_continue_thread(%{continuation: %{strategy: :latest}}), do: true
   defp amp_continue_thread(config), do: continuation_resume_id(config)
 
-  defp cursor_continue?(%{continuation: %{strategy: :latest}}), do: true
-  defp cursor_continue?(_config), do: nil
+  defp grok_continue?(%{continuation: %{strategy: :latest}}), do: true
+  defp grok_continue?(_config), do: nil
 
   defp antigravity_continue?(%{continuation: %{strategy: :latest}}), do: true
   defp antigravity_continue?(_config), do: nil

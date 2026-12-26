@@ -237,8 +237,8 @@ defmodule ASM.Run.EventReducer do
   end
 
   defp final_snapshot?(metadata) when is_map(metadata) do
-    Map.get(metadata, :source) == :cursor_final_snapshot or
-      Map.get(metadata, "source") in [:cursor_final_snapshot, "cursor_final_snapshot"]
+    Map.get(metadata, :source) == :grok_final_snapshot or
+      Map.get(metadata, "source") in [:grok_final_snapshot, "grok_final_snapshot"]
   end
 
   defp final_snapshot?(_metadata), do: false

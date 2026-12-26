@@ -36,7 +36,7 @@ ASM publishes the current endpoint-ready CLI providers:
 - `:claude`
 - `:amp`
 
-`:cursor` and `:antigravity` are first-party ASM runtime providers, but they
+`:grok` and `:antigravity` are first-party ASM runtime providers, but they
 are not published through `ASM.InferenceEndpoint` until this endpoint contract
 is deliberately expanded and tested for those providers.
 
@@ -95,7 +95,7 @@ projection path that ordinary session/query callers already consume.
 ## Provider Boundaries
 
 Amp remains a common-surface-only provider on this endpoint
-publication seam. Cursor and Antigravity remain outside this endpoint
+publication seam. Grok and Antigravity remain outside this endpoint
 publication contract in the current implementation.
 
 Amp can publish:

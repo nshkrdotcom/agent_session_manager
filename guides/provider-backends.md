@@ -116,12 +116,12 @@ Provider-native capability reporting now lives under
 
 That keeps backend discovery focused on `:core` versus `:sdk`, while
 provider-native surfaces such as Claude control semantics, Codex app-server,
-Amp permissions/MCP, Cursor mode/worktree controls,
+Amp permissions/MCP, Grok mode/worktree controls,
 and Antigravity runtime options remain explicit optional seams above the
 kernel.
 
 Four providers currently have explicit extension namespaces: Claude, Codex,
-Amp, and Cursor. Amp and Cursor start with strict
+Amp, and Grok. Amp and Grok start with strict
 `derive_options/2` helpers; those helpers derive only common placement/session
 data and require provider-native settings in `native_overrides`.
 
@@ -176,7 +176,7 @@ The relevant Claude provider fields are:
 - `:allow_unknown_model` (default `false`) — pass a Claude model newer than the
   shared registry straight through to the CLI `--model` instead of erroring.
   Common across every provider (`:codex`, `:amp`, `:antigravity`,
-  `:cursor` accept the same option with the same behavior), not
+  `:grok` accept the same option with the same behavior), not
   Claude-specific.
 
 Those values are still treated as value carriers only.
@@ -301,18 +301,18 @@ Auth and command path ownership:
 - `ASM_ANTIGRAVITY_MODEL`
 
 In governed ASM mode, Antigravity follows the same fail-closed family as
-Claude/Amp/Cursor. Provider auth, command, cwd, env, execution surface,
+Claude/Amp/Grok. Provider auth, command, cwd, env, execution surface,
 and target authority must be materialized by the owner boundary; ASM does not
 promote local Antigravity login state into governed authority.
 
-## Cursor Backend-Specific Inputs
+## Grok Backend-Specific Inputs
 
-Cursor runs on both ASM lanes:
+Grok runs on both ASM lanes:
 
-- `:core` -> `CliSubprocessCore.ProviderProfiles.Cursor`
-- `:sdk` -> `CursorCliSdk.Runtime.CLI` when `cursor_cli_sdk` is installed
+- `:core` -> `CliSubprocessCore.ProviderProfiles.Grok`
+- `:sdk` -> `GrokCliSdk.Runtime.CLI` when `grok_cli_sdk` is installed
 
-Relevant Cursor provider fields:
+Relevant Grok provider fields:
 
 - `:model`
 - `:mode`
@@ -324,25 +324,25 @@ Relevant Cursor provider fields:
 - `:plugin_dirs`
 - `:headers`
 
-ASM common `:cwd` is the only workspace placement key. The Cursor core profile
+ASM common `:cwd` is the only workspace placement key. The Grok core profile
 and SDK both render it as Grok `--cwd <cwd>` while also using it as the
 process cwd. There is no ASM `:workspace` option.
 
 Permission mapping:
 
-- ASM `:default` -> Cursor `:default` -> no extra permission flag
-- ASM `:bypass` -> Cursor `:bypass` -> `--always-approve`
-- ASM `:plan` -> Cursor `:plan` -> `--permission-mode plan`
+- ASM `:default` -> Grok `:default` -> no extra permission flag
+- ASM `:bypass` -> Grok `:bypass` -> `--always-approve`
+- ASM `:plan` -> Grok `:plan` -> `--permission-mode plan`
 
-Cursor `:ask` is `ASM.Options.Cursor` `mode: :ask`, not an ASM permission mode.
+Grok `:ask` is `ASM.Options.Grok` `mode: :ask`, not an ASM permission mode.
 
 Auth and command path ownership:
 
 - `XAI_API_KEY`
-- `CURSOR_CLI_PATH`
-- `ASM_CURSOR_MODEL`
+- `GROK_CLI_PATH`
+- `ASM_GROK_MODEL`
 
-In governed ASM mode, Cursor follows the same fail-closed family as
+In governed ASM mode, Grok follows the same fail-closed family as
 Claude/Amp. Provider auth, command, cwd, env, execution surface, and
 target authority must be materialized by the owner boundary; ASM does not
-promote local Cursor login state into governed authority.
+promote local Grok login state into governed authority.

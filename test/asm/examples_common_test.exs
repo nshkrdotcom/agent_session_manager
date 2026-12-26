@@ -19,13 +19,13 @@ defmodule ASM.Examples.CommonTest do
       "ASM_ANTIGRAVITY_MODEL",
       "ASM_CLAUDE_MODEL",
       "ASM_CODEX_MODEL",
-      "ASM_CURSOR_MODEL",
+      "ASM_GROK_MODEL",
       "CLAUDE_AGENT_SDK_ROOT",
       "CLAUDE_CLI_PATH",
       "CODEX_SDK_ROOT",
       "CODEX_PATH",
-      "CURSOR_CLI_PATH",
-      "CURSOR_CLI_SDK_ROOT",
+      "GROK_CLI_PATH",
+      "GROK_CLI_SDK_ROOT",
       "ANTIGRAVITY_CLI_PATH",
       "ANTIGRAVITY_CLI_SDK_ROOT"
     ]
@@ -63,19 +63,19 @@ defmodule ASM.Examples.CommonTest do
     assert config.session_opts[:cli_path] == @cli_path
   end
 
-  test "cursor examples stay on the core lane and read Cursor-owned env names" do
-    ASM.Env.put("CURSOR_CLI_PATH", "grok")
-    ASM.Env.put("ASM_CURSOR_MODEL", "grok-4.7")
+  test "grok examples stay on the core lane and read Grok-owned env names" do
+    ASM.Env.put("GROK_CLI_PATH", "grok")
+    ASM.Env.put("ASM_GROK_MODEL", "grok-4.7")
 
     assert {:ok, config} =
              Common.build_example_config(
-               ["--provider", "cursor"],
+               ["--provider", "grok"],
                @script_name,
                @description,
                @default_prompt
              )
 
-    assert config.provider == :cursor
+    assert config.provider == :grok
     assert config.lane == :core
     assert config.sdk_root == nil
     assert config.session_opts[:model] == "grok-4.7"
@@ -194,12 +194,12 @@ defmodule ASM.Examples.CommonTest do
     assert payload.env_overrides["ANTHROPIC_AUTH_TOKEN"] == "ollama"
   end
 
-  test "common example parser pins Cursor reasoning effort onto the model payload" do
+  test "common example parser pins Grok reasoning effort onto the model payload" do
     assert {:ok, config} =
              Common.build_example_config(
                [
                  "--provider",
-                 "cursor",
+                 "grok",
                  "--cli-path",
                  @cli_path,
                  "--model",
@@ -349,7 +349,7 @@ defmodule ASM.Examples.CommonTest do
              Common.build_example_config([], @script_name, @description, @default_prompt)
 
     assert String.contains?(output, "did not run because no provider was selected")
-    assert String.contains?(output, "--provider claude|codex|amp|cursor|antigravity")
+    assert String.contains?(output, "--provider claude|codex|amp|grok|antigravity")
   end
 
   test "unsupported provider returns usage error" do

@@ -28,7 +28,7 @@ defmodule ASM.Examples.Common do
           permission_source: :cli_flag | :danger_full_access_flag | :env | :example_default_bypass
         }
 
-  @providers [:claude, :codex, :amp, :cursor, :antigravity]
+  @providers [:claude, :codex, :amp, :grok, :antigravity]
   @cli_probe_prompt "__ASM_EXAMPLE_CLI_PREFLIGHT__"
   @example_ssh_options %{
     "BatchMode" => "yes",
@@ -440,7 +440,7 @@ defmodule ASM.Examples.Common do
       "antigravity" -> {:ok, :antigravity}
       "claude" -> {:ok, :claude}
       "codex" -> {:ok, :codex}
-      "cursor" -> {:ok, :cursor}
+      "grok" -> {:ok, :grok}
       _ -> {:error, "unsupported provider #{inspect(provider_name)}"}
     end
   end

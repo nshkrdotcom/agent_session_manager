@@ -9,7 +9,7 @@ defmodule ASM.DependencyBoundaryTest do
     :codex_sdk,
     :amp_sdk,
     :antigravity_cli_sdk,
-    :cursor_cli_sdk,
+    :grok_cli_sdk,
     :inference
   ]
 

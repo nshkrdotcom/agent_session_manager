@@ -1,6 +1,6 @@
-defmodule ASM.Options.Cursor do
+defmodule ASM.Options.Grok do
   @moduledoc """
-  Grok CLI provider-specific option schema for the `:cursor` slot.
+  Grok CLI provider-specific option schema for the `:grok` slot.
   """
 
   @spec schema() :: keyword()
@@ -25,7 +25,7 @@ defmodule ASM.Options.Cursor do
         type: {:custom, ASM.Options, :validate_passthrough_list, [:headers]},
         default: []
       ],
-      # Allow a Cursor model newer than the shared registry to pass through
+      # Allow a Grok model newer than the shared registry to pass through
       # to the CLI `--model` (default false = require a registered model).
       allow_unknown_model: [type: :boolean, default: false]
     ]

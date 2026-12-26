@@ -207,13 +207,13 @@ defmodule ASM.StreamTest do
     assert :ok = ASM.stop_session(session)
   end
 
-  test "create/3 runs Cursor through the core backend option path" do
-    session_id = "stream-cursor-" <> Integer.to_string(System.unique_integer([:positive]))
+  test "create/3 runs Grok through the core backend option path" do
+    session_id = "stream-grok-" <> Integer.to_string(System.unique_integer([:positive]))
 
     assert {:ok, session} =
              ASM.start_session(
                session_id: session_id,
-               provider: :cursor,
+               provider: :grok,
                lane: :core,
                permission_mode: :bypass,
                mode: :ask,
@@ -221,13 +221,13 @@ defmodule ASM.StreamTest do
              )
 
     events =
-      ASM.stream(session, "cursor core",
+      ASM.stream(session, "grok core",
         backend_module: FakeBackend,
         model: "grok-4.7"
       )
       |> Enum.to_list()
 
-    assert Enum.any?(events, &(&1.provider == :cursor))
+    assert Enum.any?(events, &(&1.provider == :grok))
     result = Stream.final_result(events)
     assert result.session_id == session_id
     assert result.text == "grok-4.7"
@@ -235,44 +235,44 @@ defmodule ASM.StreamTest do
     assert :ok = ASM.stop_session(session)
   end
 
-  test "final_result/1 does not duplicate Cursor final assistant snapshots" do
+  test "final_result/1 does not duplicate Grok final assistant snapshots" do
     events = [
       Event.new(
         :assistant_delta,
-        Payload.AssistantDelta.new(content: "CURSOR", metadata: %{source: :cursor_partial}),
-        run_id: "run-cursor-snapshot",
-        session_id: "session-cursor-snapshot",
-        provider: :cursor
+        Payload.AssistantDelta.new(content: "GROK", metadata: %{source: :grok_partial}),
+        run_id: "run-grok-snapshot",
+        session_id: "session-grok-snapshot",
+        provider: :grok
       ),
       Event.new(
         :assistant_delta,
-        Payload.AssistantDelta.new(content: "_OK", metadata: %{source: :cursor_partial}),
-        run_id: "run-cursor-snapshot",
-        session_id: "session-cursor-snapshot",
-        provider: :cursor
+        Payload.AssistantDelta.new(content: "_OK", metadata: %{source: :grok_partial}),
+        run_id: "run-grok-snapshot",
+        session_id: "session-grok-snapshot",
+        provider: :grok
       ),
       Event.new(
         :assistant_message,
         Payload.AssistantMessage.new(
-          content: [%{"type" => "text", "text" => "CURSOR_OK"}],
-          metadata: %{source: :cursor_final_snapshot}
+          content: [%{"type" => "text", "text" => "GROK_OK"}],
+          metadata: %{source: :grok_final_snapshot}
         ),
-        run_id: "run-cursor-snapshot",
-        session_id: "session-cursor-snapshot",
-        provider: :cursor
+        run_id: "run-grok-snapshot",
+        session_id: "session-grok-snapshot",
+        provider: :grok
       ),
       Event.new(
         :result,
         Payload.Result.new(status: :completed, stop_reason: :end_turn),
-        run_id: "run-cursor-snapshot",
-        session_id: "session-cursor-snapshot",
-        provider: :cursor
+        run_id: "run-grok-snapshot",
+        session_id: "session-grok-snapshot",
+        provider: :grok
       )
     ]
 
     result = Stream.final_result(events)
 
-    assert result.text == "CURSOR_OK"
+    assert result.text == "GROK_OK"
     assert Enum.count(result.messages, &match?(%ASM.Message.Assistant{}, &1)) == 1
   end
 

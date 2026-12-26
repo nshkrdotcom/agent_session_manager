@@ -67,7 +67,7 @@ iex> ASM.ProviderFeatures.lane_manifest!(:codex, :core).capabilities.host_tools.
 :event_only
 ```
 
-Amp, Cursor, and Antigravity have SDK runtime lanes, but they still do
+Amp, Grok, and Antigravity have SDK runtime lanes, but they still do
 not claim Codex app-server or host dynamic-tool semantics:
 
 ```elixir
@@ -91,7 +91,7 @@ ASM does not expose a top-level all-provider sandbox switch. Execution
 isolation and target placement are represented by `execution_surface`, including
 surface kind, transport options, boundary class, and observability metadata.
 
-Provider CLI sandbox flags remain provider-native. For example, Cursor's
+Provider CLI sandbox flags remain provider-native. For example, Grok's
 `sandbox` flag, Antigravity's `sandbox` flag, and
 Codex's sandbox/app-server settings belong in the owning provider SDK or
 explicit provider-native extension path. They are not the same as Execution
@@ -109,7 +109,7 @@ Examples:
 - Claude `:bypass` -> `:bypass_permissions`
 - Codex `:bypass` -> `:yolo`
 - Amp `:bypass` -> `:dangerously_allow_all`
-- Cursor `:bypass` -> `:bypass` -> `--always-approve`
+- Grok `:bypass` -> `:bypass` -> `--always-approve`
 - Antigravity `:bypass` -> `:bypass` -> `--dangerously-skip-permissions`
 
 Codex exception:
@@ -127,7 +127,7 @@ For example:
 
 - Codex also has provider-specific thread options such as
   `ask_for_approval`
-- Cursor also has provider-native `mode`, `sandbox`, `approve_mcps`,
+- Grok also has provider-native `mode`, `sandbox`, `approve_mcps`,
   worktree, plugin directory, and header flags
 - Antigravity also has provider-native `sandbox`, `conversation`, `continue`,
   `add_dirs`, `print_timeout`, and `log_file` flags
@@ -149,7 +149,7 @@ iex> ASM.ProviderFeatures.permission_mode!(:amp, :dangerously_allow_all)
   label: "dangerously_allow_all"
 }
 
-iex> ASM.ProviderFeatures.permission_mode!(:cursor, :bypass)
+iex> ASM.ProviderFeatures.permission_mode!(:grok, :bypass)
 %{
   native_mode: :bypass,
   cli_args: ["--always-approve"],
@@ -186,7 +186,7 @@ Supported today:
 
 Not supported today:
 
-- Cursor
+- Grok
 - Amp
 
 Unsupported providers fail validation immediately instead of silently ignoring
@@ -240,7 +240,7 @@ iex> ASM.ProviderFeatures.common_feature!(:claude, :structured_output)
   notes: [...]
 }
 
-iex> ASM.ProviderFeatures.supports_common_feature?(:cursor, :structured_output)
+iex> ASM.ProviderFeatures.supports_common_feature?(:grok, :structured_output)
 false
 ```
 
@@ -254,7 +254,7 @@ Supported today:
 
 Not supported today:
 
-- Cursor
+- Grok
 - Amp
 
 Each profile renders the schema for its CLI.
@@ -277,7 +277,7 @@ provider, the option, and the missing capability. It never silently drops the
 schema and returns unconstrained prose:
 
 ```elixir
-iex> ASM.query(:cursor, "Summarize", output_schema: %{"type" => "object"})
+iex> ASM.query(:grok, "Summarize", output_schema: %{"type" => "object"})
 {:error, %ASM.Error{kind: :config_invalid, domain: :config}}
 ```
 
@@ -313,7 +313,7 @@ permission mode rather than merging with it:
 
 Like `:output_schema`, `:completion_only` is structurally accepted by every
 provider option schema and gated by the total
-`CliSubprocessCore.ProviderFeatures` manifest. Amp, Antigravity, and Cursor
+`CliSubprocessCore.ProviderFeatures` manifest. Amp, Antigravity, and Grok
 therefore return a typed capability error naming `:completion_only`; they do
 not fail with an unknown-option shape error or silently ignore the request.
 

@@ -7,7 +7,7 @@ defmodule ASM.Schema.ProviderOptions do
   alias ASM.Schema
   alias CliSubprocessCore.Schema.Conventions
 
-  @providers [:amp, :antigravity, :claude, :codex, :codex_exec, :cursor]
+  @providers [:amp, :antigravity, :claude, :codex, :codex_exec, :grok]
   @permission_modes [:default, :auto, :bypass, :plan]
   @overflow_policies [:fail_run, :drop_oldest, :block]
 
@@ -117,7 +117,7 @@ defmodule ASM.Schema.ProviderOptions do
     log_file: Conventions.optional_trimmed_string()
   }
 
-  @cursor_fields %{
+  @grok_fields %{
     model: Conventions.optional_trimmed_string(),
     reasoning_effort: Conventions.optional_any(),
     mode: Conventions.optional_any(),
@@ -186,6 +186,6 @@ defmodule ASM.Schema.ProviderOptions do
   defp schema_for(:antigravity),
     do: Zoi.map(Map.merge(@common_fields, @antigravity_fields), unrecognized_keys: :error)
 
-  defp schema_for(:cursor),
-    do: Zoi.map(Map.merge(@common_fields, @cursor_fields), unrecognized_keys: :error)
+  defp schema_for(:grok),
+    do: Zoi.map(Map.merge(@common_fields, @grok_fields), unrecognized_keys: :error)
 end

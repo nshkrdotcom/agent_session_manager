@@ -1,17 +1,17 @@
-defmodule ASM.Options.CursorTest do
+defmodule ASM.Options.GrokTest do
   use ASM.TestCase
 
   alias ASM.{Options, Provider}
   alias ASM.Options.{ProviderNativeOptionError, UnsupportedOptionError}
   alias ASM.Schema.ProviderOptions, as: ProviderOptionsSchema
 
-  @schema Provider.resolve!(:cursor).options_schema
+  @schema Provider.resolve!(:grok).options_schema
 
-  test "validates Cursor native options behind the provider schema" do
+  test "validates Grok native options behind the provider schema" do
     assert {:ok, validated} =
              Options.validate(
                [
-                 provider: :cursor,
+                 provider: :grok,
                  model: "grok-4.7",
                  reasoning_effort: :low,
                  permission_mode: :bypass,
@@ -27,7 +27,7 @@ defmodule ASM.Options.CursorTest do
                @schema
              )
 
-    assert validated[:provider] == :cursor
+    assert validated[:provider] == :grok
     assert validated[:reasoning_effort] == :low
     assert validated[:permission_mode] == :bypass
     assert validated[:provider_permission_mode] == :bypass
@@ -42,58 +42,58 @@ defmodule ASM.Options.CursorTest do
     assert {:ok, ^validated} = ProviderOptionsSchema.validate(validated)
   end
 
-  test "keeps Cursor ask mode separate from permission modes" do
-    assert {:ok, validated} = Options.validate([provider: :cursor, mode: :ask], @schema)
+  test "keeps Grok ask mode separate from permission modes" do
+    assert {:ok, validated} = Options.validate([provider: :grok, mode: :ask], @schema)
     assert validated[:mode] == :ask
 
     assert {:error, error} =
-             Options.validate([provider: :cursor, permission_mode: :ask], @schema)
+             Options.validate([provider: :grok, permission_mode: :ask], @schema)
 
     assert String.contains?(error.message, "Permission mode :ask is not valid")
   end
 
   test "does not admit a duplicate workspace option" do
     assert {:error, error} =
-             Options.validate([provider: :cursor, workspace: "/tmp/cursor"], @schema)
+             Options.validate([provider: :grok, workspace: "/tmp/grok"], @schema)
 
     assert String.contains?(error.message, "unknown options [:workspace]")
   end
 
-  test "strict preflight rejects Cursor native options outside native boundaries" do
+  test "strict preflight rejects Grok native options outside native boundaries" do
     assert {:error, %ProviderNativeOptionError{} = error} =
-             Options.preflight(:cursor, approve_mcps: true)
+             Options.preflight(:grok, approve_mcps: true)
 
     assert error.key == :approve_mcps
-    assert error.provider == :cursor
+    assert error.provider == :grok
 
     assert {:error, %ProviderNativeOptionError{} = error} =
-             Options.preflight(:cursor, worktree: "feature")
+             Options.preflight(:grok, worktree: "feature")
 
     assert error.key == :worktree
-    assert error.provider == :cursor
+    assert error.provider == :grok
   end
 
   test "strict preflight treats workspace as an unsupported common key" do
     assert {:error, %UnsupportedOptionError{} = error} =
-             Options.preflight(:cursor, workspace: "/tmp/cursor")
+             Options.preflight(:grok, workspace: "/tmp/grok")
 
     assert error.key == :workspace
-    assert error.provider == :cursor
+    assert error.provider == :grok
   end
 
-  test "finalize_provider_opts attaches the Cursor model payload and preserves native options" do
+  test "finalize_provider_opts attaches the Grok model payload and preserves native options" do
     assert {:ok, validated} =
              Options.validate(
-               [provider: :cursor, model: "grok-4.7", reasoning_effort: :low, mode: :plan],
+               [provider: :grok, model: "grok-4.7", reasoning_effort: :low, mode: :plan],
                @schema
              )
 
     assert {:ok, finalized} =
-             Options.finalize_provider_opts(:cursor, Keyword.delete(validated, :provider))
+             Options.finalize_provider_opts(:grok, Keyword.delete(validated, :provider))
 
     payload = Keyword.fetch!(finalized, :model_payload)
 
-    assert payload.provider == :cursor
+    assert payload.provider == :grok
     assert payload.requested_model == "grok-4.7"
     assert payload.resolved_model == "grok-4.7"
     assert payload.reasoning == "low"

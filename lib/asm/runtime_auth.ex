@@ -62,14 +62,14 @@ defmodule ASM.RuntimeAuth do
       "ANTIGRAVITY_MODEL",
       "ANTIGRAVITY_LOG_FILE"
     ],
-    cursor: [
-      "ASM_CURSOR_MODEL",
-      "CURSOR_API_KEY",
+    grok: [
+      "ASM_GROK_MODEL",
       "XAI_API_KEY",
-      "CURSOR_CLI_PATH",
-      "CURSOR_CONFIG_DIR",
-      "CURSOR_HOME",
-      "CURSOR_MODEL"
+      "XAI_API_KEY",
+      "GROK_CLI_PATH",
+      "GROK_CONFIG_DIR",
+      "GROK_HOME",
+      "GROK_MODEL"
     ]
   }
   @governed_provider_override_keys [

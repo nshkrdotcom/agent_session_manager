@@ -25,11 +25,11 @@ Optional SDK lanes use these prepared releases:
 {:codex_sdk, "~> 0.18.0", optional: true}
 ```
 
-Do not add `cursor_cli_sdk 0.2.0` to this dependency set: it requires
+Do not add `grok_cli_sdk 0.2.0` to this dependency set: it requires
 `cli_subprocess_core ~> 0.3.0` and cannot resolve alongside ASM 0.12's Core
-0.4 requirement. Cursor remains fully available through ASM's Core lane. Its
+0.4 requirement. Grok remains fully available through ASM's Core lane. Its
 SDK lane is dynamically discovered when a separately installed,
-Core-0.4-compatible Cursor SDK release exists.
+Core-0.4-compatible Grok SDK release exists.
 
 Publish Core 0.4 before publishing or resolving the SDK and ASM releases that
 require it.
@@ -41,7 +41,7 @@ five provider schemas and gated by Core's provider-feature manifest:
 
 - Claude and Codex accept `completion_only: true` and retain their existing
   no-write/no-approval postures in both Core and SDK lanes.
-- Amp, Antigravity, and Cursor reject the request with a typed
+- Amp, Antigravity, and Grok reject the request with a typed
   `%ASM.Error{kind: :config_invalid}` naming the provider, option, and missing
   capability.
 - `completion_only: false` remains valid for every provider.
@@ -67,4 +67,4 @@ The prepared release train is:
 2. provider SDK releases that require Core 0.4
 3. `agent_session_manager` 0.12.0
 
-Cursor is not a publication prerequisite for ASM.
+Grok is not a publication prerequisite for ASM.

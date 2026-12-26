@@ -98,7 +98,7 @@ defmodule ASM.ProviderBackend.CoreTest do
     end)
   end
 
-  test "cursor governed core backend rejects provider auth and command overrides" do
+  test "grok governed core backend rejects provider auth and command overrides" do
     execution_config = %Execution.Config{
       execution_mode: :local,
       transport_call_timeout_ms: 5_000,
@@ -106,7 +106,7 @@ defmodule ASM.ProviderBackend.CoreTest do
     }
 
     config = %{
-      provider: Provider.resolve!(:cursor),
+      provider: Provider.resolve!(:grok),
       prompt: "hello",
       provider_opts: [
         model: "grok-4.7",
@@ -114,7 +114,7 @@ defmodule ASM.ProviderBackend.CoreTest do
         command: "/tmp/agent"
       ],
       execution_config: execution_config,
-      metadata: governed_runtime_metadata(:cursor)
+      metadata: governed_runtime_metadata(:grok)
     }
 
     assert {:error, error} = Core.start_run(config)

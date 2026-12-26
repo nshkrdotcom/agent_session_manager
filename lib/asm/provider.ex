@@ -31,7 +31,7 @@ defmodule ASM.Provider do
   ]
 
   @type provider_name ::
-          :amp | :antigravity | :claude | :codex | :codex_exec | :cursor | atom()
+          :amp | :antigravity | :claude | :codex | :codex_exec | :grok | atom()
 
   @provider_names_by_string %{
     "amp" => :amp,
@@ -39,7 +39,7 @@ defmodule ASM.Provider do
     "claude" => :claude,
     "codex" => :codex,
     "codex_exec" => :codex,
-    "cursor" => :cursor
+    "grok" => :grok
   }
 
   @type t :: %__MODULE__{
@@ -252,24 +252,24 @@ defmodule ASM.Provider do
             max_queued_runs: 10
           )
       },
-      cursor: %__MODULE__{
-        name: :cursor,
+      grok: %__MODULE__{
+        name: :grok,
         display_name: "Grok CLI",
-        core_profile: CliSubprocessCore.ProviderProfiles.Cursor,
-        sdk_runtime: :"Elixir.CursorCliSdk.Runtime.CLI",
+        core_profile: CliSubprocessCore.ProviderProfiles.Grok,
+        sdk_runtime: :"Elixir.GrokCliSdk.Runtime.CLI",
         example_support: %ExampleSupport{
           cli_command: "grok",
-          cli_path_env: "CURSOR_CLI_PATH",
+          cli_path_env: "GROK_CLI_PATH",
           install_hint: "Install the Grok CLI from https://x.ai/cli and ensure `grok` is on PATH",
-          model_env: "ASM_CURSOR_MODEL",
+          model_env: "ASM_GROK_MODEL",
           example_default_model: nil,
-          sdk_app: :cursor_cli_sdk,
-          sdk_repo_dir: "cursor_cli_sdk",
-          sdk_root_env: "CURSOR_CLI_SDK_ROOT",
-          sdk_cli_env: "CURSOR_CLI_PATH"
+          sdk_app: :grok_cli_sdk,
+          sdk_repo_dir: "grok_cli_sdk",
+          sdk_root_env: "GROK_CLI_SDK_ROOT",
+          sdk_cli_env: "GROK_CLI_PATH"
         },
-        options_schema: ASM.Options.Cursor.schema(),
-        feature_manifest: feature_manifest_for(:cursor),
+        options_schema: ASM.Options.Grok.schema(),
+        feature_manifest: feature_manifest_for(:grok),
         profile:
           Profile.new!(
             max_concurrent_runs: 1,

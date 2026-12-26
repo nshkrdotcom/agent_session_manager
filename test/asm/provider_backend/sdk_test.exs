@@ -211,14 +211,14 @@ defmodule ASM.ProviderBackend.SDKTest do
     end
   end
 
-  defmodule CursorRuntimeStub do
+  defmodule GrokRuntimeStub do
     @moduledoc false
 
     def start_session(opts) when is_list(opts) do
       metadata = Keyword.get(opts, :metadata, %{})
 
       if is_pid(metadata[:test_pid]) do
-        send(metadata[:test_pid], {:cursor_runtime_start_opts, opts})
+        send(metadata[:test_pid], {:grok_runtime_start_opts, opts})
       end
 
       session =
@@ -228,14 +228,14 @@ defmodule ASM.ProviderBackend.SDKTest do
           end
         end)
 
-      {:ok, session, %{runtime: :cursor_stub}}
+      {:ok, session, %{runtime: :grok_stub}}
     end
 
     def send_input(_session, _input, _opts), do: :ok
     def end_input(_session), do: :ok
     def interrupt(_session), do: :ok
     def subscribe(_session, _pid, _ref), do: :ok
-    def info(_session), do: %{runtime: :cursor_stub}
+    def info(_session), do: %{runtime: :grok_stub}
     def capabilities, do: [:streaming, :mcp, :plugins, :worktrees]
 
     def close(session) when is_pid(session) do
@@ -931,8 +931,8 @@ defmodule ASM.ProviderBackend.SDKTest do
     assert metadata[:asm_provider] == :antigravity
   end
 
-  test "cursor sdk backend maps ASM options into CursorCliSdk.Options" do
-    provider = %{Provider.resolve!(:cursor) | sdk_runtime: CursorRuntimeStub}
+  test "grok sdk backend maps ASM options into GrokCliSdk.Options" do
+    provider = %{Provider.resolve!(:grok) | sdk_runtime: GrokRuntimeStub}
 
     config = %{
       provider: provider,
@@ -940,10 +940,10 @@ defmodule ASM.ProviderBackend.SDKTest do
       execution_config:
         execution_config(
           surface_kind: :ssh_exec,
-          transport_options: [destination: "cursor.sdk.example"],
+          transport_options: [destination: "grok.sdk.example"],
           boundary_class: :workspace
         ),
-      continuation: %{strategy: :exact, provider_session_id: "cursor-session-123"},
+      continuation: %{strategy: :exact, provider_session_id: "grok-session-123"},
       provider_opts: [
         model: "grok-4.7",
         reasoning_effort: :low,
@@ -951,7 +951,7 @@ defmodule ASM.ProviderBackend.SDKTest do
         permission_mode: :bypass,
         provider_permission_mode: :bypass,
         approve_mcps: true,
-        plugin_dirs: ["plugins/cursor"]
+        plugin_dirs: ["plugins/grok"]
       ],
       metadata: %{test_pid: self()}
     }
@@ -960,17 +960,17 @@ defmodule ASM.ProviderBackend.SDKTest do
     on_exit(fn -> SDK.close(proxy) end)
 
     assert info.lane == :sdk
-    assert info.provider == :cursor
+    assert info.provider == :grok
 
-    assert_receive {:cursor_runtime_start_opts, start_opts}
+    assert_receive {:grok_runtime_start_opts, start_opts}
 
-    assert %CursorCliSdk.Options{} = options = Keyword.fetch!(start_opts, :options)
+    assert %GrokCliSdk.Options{} = options = Keyword.fetch!(start_opts, :options)
 
     assert %CliSubprocessCore.ExecutionSurface{} =
              execution_surface = Keyword.fetch!(start_opts, :execution_surface)
 
     assert execution_surface.surface_kind == :ssh_exec
-    assert execution_surface.transport_options[:destination] == "cursor.sdk.example"
+    assert execution_surface.transport_options[:destination] == "grok.sdk.example"
     assert execution_surface.boundary_class == :workspace
     assert options.execution_surface == execution_surface
     assert options.mode == :ask
@@ -978,13 +978,13 @@ defmodule ASM.ProviderBackend.SDKTest do
     assert options.model == "grok-4.7"
     assert options.model_payload.reasoning == "low"
     assert options.approve_mcps == true
-    assert options.plugin_dirs == ["plugins/cursor"]
-    assert options.resume == "cursor-session-123"
+    assert options.plugin_dirs == ["plugins/grok"]
+    assert options.resume == "grok-session-123"
     assert Keyword.fetch!(start_opts, :prompt) == "hello"
 
     metadata = Keyword.fetch!(start_opts, :metadata)
     assert metadata[:lane] == :sdk
-    assert metadata[:asm_provider] == :cursor
+    assert metadata[:asm_provider] == :grok
   end
 
   test "sdk backends reject explicit approval_posture :none before runtime start" do

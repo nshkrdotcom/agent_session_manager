@@ -5,8 +5,8 @@ defmodule ASM.Extensions.ProviderSDK.CompositionTest do
   alias ASM.Provider
   alias ASM.ProviderRegistry
 
-  @providers [:amp, :antigravity, :claude, :codex, :cursor]
-  @runtime_backed_providers [:amp, :claude, :codex, :cursor]
+  @providers [:amp, :antigravity, :claude, :codex, :grok]
+  @runtime_backed_providers [:amp, :claude, :codex, :grok]
 
   setup do
     original = Application.get_env(:agent_session_manager, ASM.ProviderRegistry)
@@ -64,10 +64,10 @@ defmodule ASM.Extensions.ProviderSDK.CompositionTest do
     assert Enum.map(claude_report.registered_extensions, & &1.provider) == [:claude]
     assert claude_report.extensions == []
 
-    assert {:ok, cursor_report} = ProviderSDK.provider_report(:cursor)
-    assert cursor_report.composition_mode == :common_surface_only
-    assert cursor_report.registered_namespaces == [ASM.Extensions.ProviderSDK.Cursor]
-    assert Enum.map(cursor_report.registered_extensions, & &1.provider) == [:cursor]
+    assert {:ok, grok_report} = ProviderSDK.provider_report(:grok)
+    assert grok_report.composition_mode == :common_surface_only
+    assert grok_report.registered_namespaces == [ASM.Extensions.ProviderSDK.Grok]
+    assert Enum.map(grok_report.registered_extensions, & &1.provider) == [:grok]
 
     assert {:ok, antigravity_report} = ProviderSDK.provider_report(:antigravity)
     assert antigravity_report.composition_mode == :common_surface_only
@@ -112,8 +112,8 @@ defmodule ASM.Extensions.ProviderSDK.CompositionTest do
     assert report.amp.sdk_available? == false
     assert report.amp.namespaces == []
 
-    assert report.cursor.sdk_available? == false
-    assert report.cursor.namespaces == []
+    assert report.grok.sdk_available? == false
+    assert report.grok.namespaces == []
 
     assert report.antigravity.sdk_available? == false
     assert report.antigravity.registered_namespaces == []
@@ -130,7 +130,7 @@ defmodule ASM.Extensions.ProviderSDK.CompositionTest do
              :amp,
              :claude,
              :codex,
-             :cursor
+             :grok
            ]
 
     assert report.claude.sdk_available? == true
@@ -143,10 +143,10 @@ defmodule ASM.Extensions.ProviderSDK.CompositionTest do
     assert report.amp.namespaces == [ASM.Extensions.ProviderSDK.Amp]
     assert report.amp.native_capabilities == [:mcp, :permissions, :skills, :threads]
 
-    assert report.cursor.sdk_available? == true
-    assert report.cursor.registered_namespaces == [ASM.Extensions.ProviderSDK.Cursor]
-    assert report.cursor.namespaces == [ASM.Extensions.ProviderSDK.Cursor]
-    assert report.cursor.native_capabilities == [:mcp, :plugins, :worktrees]
+    assert report.grok.sdk_available? == true
+    assert report.grok.registered_namespaces == [ASM.Extensions.ProviderSDK.Grok]
+    assert report.grok.namespaces == [ASM.Extensions.ProviderSDK.Grok]
+    assert report.grok.native_capabilities == [:mcp, :plugins, :worktrees]
 
     assert report.antigravity.sdk_available? == false
     assert report.antigravity.registered_namespaces == []
@@ -161,7 +161,7 @@ defmodule ASM.Extensions.ProviderSDK.CompositionTest do
              :amp,
              :claude,
              :codex,
-             :cursor
+             :grok
            ]
 
     assert Enum.map(ProviderSDK.available_extensions(), & &1.provider) == [:codex]
@@ -179,8 +179,8 @@ defmodule ASM.Extensions.ProviderSDK.CompositionTest do
     assert report.claude.namespaces == []
     assert report.amp.registered_namespaces == [ASM.Extensions.ProviderSDK.Amp]
     assert report.amp.namespaces == []
-    assert report.cursor.registered_namespaces == [ASM.Extensions.ProviderSDK.Cursor]
-    assert report.cursor.namespaces == []
+    assert report.grok.registered_namespaces == [ASM.Extensions.ProviderSDK.Grok]
+    assert report.grok.namespaces == []
     assert report.antigravity.registered_namespaces == []
     assert report.antigravity.namespaces == []
   end

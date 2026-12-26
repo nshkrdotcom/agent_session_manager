@@ -12,7 +12,7 @@ defmodule ASM.ProviderFeaturesTest do
     claude = ProviderFeatures.manifest!(:claude)
     codex = ProviderFeatures.manifest!(:codex)
     amp = ProviderFeatures.manifest!(:amp)
-    cursor = ProviderFeatures.manifest!(:cursor)
+    grok = ProviderFeatures.manifest!(:grok)
     antigravity = ProviderFeatures.manifest!(:antigravity)
 
     assert claude.common_features.ollama.supported? == true
@@ -43,8 +43,8 @@ defmodule ASM.ProviderFeaturesTest do
     assert amp.common_features.ollama.supported? == false
     assert amp.permission_modes.dangerously_allow_all.cli_excerpt == "--dangerously-allow-all"
 
-    assert cursor.common_features.ollama.supported? == false
-    assert cursor.permission_modes.bypass.cli_excerpt == "--always-approve"
+    assert grok.common_features.ollama.supported? == false
+    assert grok.permission_modes.bypass.cli_excerpt == "--always-approve"
 
     assert antigravity.common_features.ollama.supported? == false
     assert antigravity.permission_modes.bypass.cli_excerpt == "--dangerously-skip-permissions"
@@ -84,7 +84,7 @@ defmodule ASM.ProviderFeaturesTest do
     assert claude_sdk.capabilities.app_server.support_state == :unsupported
     refute :dynamic_tools in claude_sdk.capabilities.host_tools.provider_native_option_keys
 
-    for provider <- [:amp, :cursor, :antigravity] do
+    for provider <- [:amp, :grok, :antigravity] do
       manifest = ProviderFeatures.lane_manifest!(provider, :sdk)
 
       assert manifest.composition_mode == :common_surface_only
@@ -96,17 +96,17 @@ defmodule ASM.ProviderFeaturesTest do
       refute :dynamic_tools in manifest.capabilities.host_tools.provider_native_option_keys
     end
 
-    cursor_core = ProviderFeatures.lane_manifest!(:cursor, :core)
-    assert cursor_core.capabilities.session_resume.support_state == :common
-    assert cursor_core.capabilities.sandbox_policy.support_state == :sdk_local
-    assert cursor_core.capabilities.sandbox_policy.provider_native_option_keys == [:sandbox]
-    assert cursor_core.capabilities.approvals.support_state == :sdk_local
-    assert :mode in cursor_core.capabilities.approvals.provider_native_option_keys
-    assert cursor_core.capabilities.workspace_context.asm_option_keys == [:cwd]
+    grok_core = ProviderFeatures.lane_manifest!(:grok, :core)
+    assert grok_core.capabilities.session_resume.support_state == :common
+    assert grok_core.capabilities.sandbox_policy.support_state == :sdk_local
+    assert grok_core.capabilities.sandbox_policy.provider_native_option_keys == [:sandbox]
+    assert grok_core.capabilities.approvals.support_state == :sdk_local
+    assert :mode in grok_core.capabilities.approvals.provider_native_option_keys
+    assert grok_core.capabilities.workspace_context.asm_option_keys == [:cwd]
   end
 
   test "host tools are not admitted as an all-provider common ASM capability" do
-    for provider <- [:claude, :codex, :amp, :cursor, :antigravity],
+    for provider <- [:claude, :codex, :amp, :grok, :antigravity],
         lane <- Map.keys(ProviderFeatures.manifest!(provider).lanes) do
       manifest = ProviderFeatures.lane_manifest!(provider, lane)
       host_tools = manifest.capabilities.host_tools
@@ -124,7 +124,7 @@ defmodule ASM.ProviderFeaturesTest do
   end
 
   test "sandbox policy discovery does not expose a common ASM sandbox control" do
-    for provider <- [:claude, :codex, :amp, :cursor, :antigravity],
+    for provider <- [:claude, :codex, :amp, :grok, :antigravity],
         lane <- Map.keys(ProviderFeatures.manifest!(provider).lanes) do
       manifest = ProviderFeatures.lane_manifest!(provider, lane)
       sandbox_policy = manifest.capabilities.sandbox_policy
@@ -284,7 +284,7 @@ defmodule ASM.ProviderFeaturesTest do
     claude_schema = Provider.resolve!(:claude).options_schema
     codex_schema = Provider.resolve!(:codex).options_schema
     amp_schema = Provider.resolve!(:amp).options_schema
-    cursor_schema = Provider.resolve!(:cursor).options_schema
+    grok_schema = Provider.resolve!(:grok).options_schema
 
     assert {:ok, claude_validated} =
              Options.validate(
@@ -325,13 +325,13 @@ defmodule ASM.ProviderFeaturesTest do
 
     assert String.contains?(amp_error.message, "unknown options [:system_prompt]")
 
-    assert {:error, cursor_error} =
+    assert {:error, grok_error} =
              Options.validate(
-               [provider: :cursor, model: "grok-4.7", system_prompt: "Unsupported"],
-               cursor_schema
+               [provider: :grok, model: "grok-4.7", system_prompt: "Unsupported"],
+               grok_schema
              )
 
-    assert String.contains?(cursor_error.message, "unknown options [:system_prompt]")
+    assert String.contains?(grok_error.message, "unknown options [:system_prompt]")
   end
 
   test "claude leaves max_turns unset by default and amp rejects it entirely" do

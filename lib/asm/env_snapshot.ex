@@ -11,7 +11,7 @@ defmodule ASM.EnvSnapshot do
   """
 
   @static_vars ~w(ASM_PERMISSION_MODE PATH HOME MIX_ENV CI LIVE_MODE LIVE_TESTS)
-  @prefixes ~w(ASM_ CLAUDE_ ANTHROPIC_ CODEX_ OPENAI_ AMP_ CURSOR_ ANTIGRAVITY_ XAI_)
+  @prefixes ~w(ASM_ CLAUDE_ ANTHROPIC_ CODEX_ OPENAI_ AMP_ GROK_ ANTIGRAVITY_ XAI_)
 
   @doc "Static (non-prefixed) variable names in the allowlist."
   @spec static_vars() :: [String.t()]

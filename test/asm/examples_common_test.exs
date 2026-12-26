@@ -64,8 +64,8 @@ defmodule ASM.Examples.CommonTest do
   end
 
   test "cursor examples stay on the core lane and read Cursor-owned env names" do
-    ASM.Env.put("CURSOR_CLI_PATH", "agent")
-    ASM.Env.put("ASM_CURSOR_MODEL", "composer-2.5-fast")
+    ASM.Env.put("CURSOR_CLI_PATH", "grok")
+    ASM.Env.put("ASM_CURSOR_MODEL", "grok-4.7")
 
     assert {:ok, config} =
              Common.build_example_config(
@@ -78,7 +78,7 @@ defmodule ASM.Examples.CommonTest do
     assert config.provider == :cursor
     assert config.lane == :core
     assert config.sdk_root == nil
-    assert config.session_opts[:model] == "composer-2.5-fast"
+    assert config.session_opts[:model] == "grok-4.7"
     refute Keyword.has_key?(config.session_opts, :cli_path)
     assert config.provider_opts[:provider_permission_mode] == :bypass
   end

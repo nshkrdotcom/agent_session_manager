@@ -4,7 +4,7 @@ defmodule AgentSessionManager.MixProject do
   use Mix.Project
 
   @app :agent_session_manager
-  @version "0.17.11"
+  @version "0.18.0"
   @source_url "https://github.com/nshkrdotcom/agent_session_manager"
   @homepage_url "https://hex.pm/packages/agent_session_manager"
   @docs_url "https://hexdocs.pm/agent_session_manager"
@@ -53,7 +53,7 @@ defmodule AgentSessionManager.MixProject do
 
   defp deps do
     [
-      workspace_dep({:cli_subprocess_core, "~> 0.11.0"}),
+      workspace_dep({:cli_subprocess_core, "~> 0.12.0"}),
       {:boundary, "~> 0.12.1", runtime: false},
       {:jason, "~> 1.4.5"},
       {:nimble_options, "~> 1.2.0"},

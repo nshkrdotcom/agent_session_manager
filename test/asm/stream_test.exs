@@ -223,14 +223,14 @@ defmodule ASM.StreamTest do
     events =
       ASM.stream(session, "cursor core",
         backend_module: FakeBackend,
-        model: "composer-2.5-fast"
+        model: "grok-4.7"
       )
       |> Enum.to_list()
 
     assert Enum.any?(events, &(&1.provider == :cursor))
     result = Stream.final_result(events)
     assert result.session_id == session_id
-    assert result.text == "composer-2.5-fast"
+    assert result.text == "grok-4.7"
 
     assert :ok = ASM.stop_session(session)
   end

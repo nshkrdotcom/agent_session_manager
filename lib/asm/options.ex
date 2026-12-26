@@ -154,6 +154,7 @@ defmodule ASM.Options do
     "CLAUDE_",
     "CODEX_",
     "CURSOR_",
+    "XAI_",
     "ANTIGRAVITY_",
     "OPENAI_",
     "GOOGLE_",

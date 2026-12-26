@@ -12,7 +12,7 @@ defmodule ASM.Options.CursorTest do
              Options.validate(
                [
                  provider: :cursor,
-                 model: "composer-2.5-fast",
+                 model: "grok-4.7",
                  permission_mode: :bypass,
                  mode: :ask,
                  sandbox: :enabled,
@@ -82,7 +82,7 @@ defmodule ASM.Options.CursorTest do
   test "finalize_provider_opts attaches the Cursor model payload and preserves native options" do
     assert {:ok, validated} =
              Options.validate(
-               [provider: :cursor, model: "composer-2.5-fast", mode: :plan],
+               [provider: :cursor, model: "grok-4.7", mode: :plan],
                @schema
              )
 
@@ -92,8 +92,8 @@ defmodule ASM.Options.CursorTest do
     payload = Keyword.fetch!(finalized, :model_payload)
 
     assert payload.provider == :cursor
-    assert payload.requested_model == "composer-2.5-fast"
-    assert payload.resolved_model == "composer-2.5-fast"
+    assert payload.requested_model == "grok-4.7"
+    assert payload.resolved_model == "grok-4.7"
     assert finalized[:mode] == :plan
     refute Keyword.has_key?(finalized, :model)
   end

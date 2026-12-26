@@ -109,7 +109,7 @@ Examples:
 - Claude `:bypass` -> `:bypass_permissions`
 - Codex `:bypass` -> `:yolo`
 - Amp `:bypass` -> `:dangerously_allow_all`
-- Cursor `:bypass` -> `:bypass` -> `--force`
+- Cursor `:bypass` -> `:bypass` -> `--always-approve`
 - Antigravity `:bypass` -> `:bypass` -> `--dangerously-skip-permissions`
 
 Codex exception:
@@ -152,9 +152,9 @@ iex> ASM.ProviderFeatures.permission_mode!(:amp, :dangerously_allow_all)
 iex> ASM.ProviderFeatures.permission_mode!(:cursor, :bypass)
 %{
   native_mode: :bypass,
-  cli_args: ["--force"],
-  cli_excerpt: "--force",
-  label: "force"
+  cli_args: ["--always-approve"],
+  cli_excerpt: "--always-approve",
+  label: "always-approve"
 }
 
 iex> ASM.ProviderFeatures.permission_mode!(:antigravity, :bypass)

@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.18.0] - 2026-12-25
+
+- Require CLI Subprocess Core 0.12.0 and follow the Grok CLI contract on the
+  `:cursor` provider slot. Bypass permission now emits `--always-approve`, and
+  the default Cursor-slot model is `grok-4.7`.
+- Refresh the lockfile, including `earmark_parser` 1.4.49.
+
 ## [0.17.11] - 2026-12-18
 
 - Pass the output schema through the Antigravity SDK backend and support schema results on the Core path.

@@ -65,6 +65,7 @@ defmodule ASM.RuntimeAuth do
     cursor: [
       "ASM_CURSOR_MODEL",
       "CURSOR_API_KEY",
+      "XAI_API_KEY",
       "CURSOR_CLI_PATH",
       "CURSOR_CONFIG_DIR",
       "CURSOR_HOME",

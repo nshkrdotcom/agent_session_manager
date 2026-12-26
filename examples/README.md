@@ -74,7 +74,7 @@ Examples:
 - Claude: `:bypass` -> `:bypass_permissions` -> `--permission-mode bypassPermissions`
 - Codex: `:bypass` -> `:yolo` -> `--dangerously-bypass-approvals-and-sandbox`
 - Amp: `:bypass` -> `:dangerously_allow_all` -> `--dangerously-allow-all`
-- Cursor: `:bypass` -> `:bypass` -> `--force`
+- Cursor: `:bypass` -> `:bypass` -> `--always-approve`
 - Antigravity: `:bypass` -> `:bypass` -> `--dangerously-skip-permissions`
 
 ## Common Ollama Surface

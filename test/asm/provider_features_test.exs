@@ -44,7 +44,7 @@ defmodule ASM.ProviderFeaturesTest do
     assert amp.permission_modes.dangerously_allow_all.cli_excerpt == "--dangerously-allow-all"
 
     assert cursor.common_features.ollama.supported? == false
-    assert cursor.permission_modes.bypass.cli_excerpt == "--force"
+    assert cursor.permission_modes.bypass.cli_excerpt == "--always-approve"
 
     assert antigravity.common_features.ollama.supported? == false
     assert antigravity.permission_modes.bypass.cli_excerpt == "--dangerously-skip-permissions"
@@ -327,7 +327,7 @@ defmodule ASM.ProviderFeaturesTest do
 
     assert {:error, cursor_error} =
              Options.validate(
-               [provider: :cursor, model: "composer-2.5-fast", system_prompt: "Unsupported"],
+               [provider: :cursor, model: "grok-4.7", system_prompt: "Unsupported"],
                cursor_schema
              )
 

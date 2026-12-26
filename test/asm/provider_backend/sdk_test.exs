@@ -945,7 +945,7 @@ defmodule ASM.ProviderBackend.SDKTest do
         ),
       continuation: %{strategy: :exact, provider_session_id: "cursor-session-123"},
       provider_opts: [
-        model: "composer-2.5-fast",
+        model: "grok-4.7",
         mode: :ask,
         permission_mode: :bypass,
         provider_permission_mode: :bypass,

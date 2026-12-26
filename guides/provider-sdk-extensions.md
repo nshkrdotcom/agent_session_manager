@@ -264,7 +264,7 @@ alias ASM.Extensions.ProviderSDK.Cursor
 
 asm_common = [
   provider: :cursor,
-  model: "composer-2.5-fast",
+  model: "grok-4.7",
   cwd: File.cwd!(),
   execution_surface: [surface_kind: :local_subprocess]
 ]

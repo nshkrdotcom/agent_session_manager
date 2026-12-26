@@ -109,7 +109,7 @@ defmodule ASM.ProviderBackend.CoreTest do
       provider: Provider.resolve!(:cursor),
       prompt: "hello",
       provider_opts: [
-        model: "composer-2.5-fast",
+        model: "grok-4.7",
         api_key: "secret",
         command: "/tmp/agent"
       ],

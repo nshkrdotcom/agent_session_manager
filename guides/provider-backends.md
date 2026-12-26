@@ -325,20 +325,20 @@ Relevant Cursor provider fields:
 - `:headers`
 
 ASM common `:cwd` is the only workspace placement key. The Cursor core profile
-and SDK both render it as Cursor `--workspace <cwd>` while also using it as the
+and SDK both render it as Grok `--cwd <cwd>` while also using it as the
 process cwd. There is no ASM `:workspace` option.
 
 Permission mapping:
 
 - ASM `:default` -> Cursor `:default` -> no extra permission flag
-- ASM `:bypass` -> Cursor `:bypass` -> `--force`
-- ASM `:plan` -> Cursor `:plan` -> `--mode plan`
+- ASM `:bypass` -> Cursor `:bypass` -> `--always-approve`
+- ASM `:plan` -> Cursor `:plan` -> `--permission-mode plan`
 
 Cursor `:ask` is `ASM.Options.Cursor` `mode: :ask`, not an ASM permission mode.
 
 Auth and command path ownership:
 
-- `CURSOR_API_KEY`
+- `XAI_API_KEY`
 - `CURSOR_CLI_PATH`
 - `ASM_CURSOR_MODEL`
 

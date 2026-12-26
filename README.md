@@ -55,12 +55,12 @@ Gemini model endpoints; it is not an ASM CLI provider.
 
 ## Install
 
-ASM 0.17.11 requires Elixir 1.19 or later.
+ASM 0.18.0 requires Elixir 1.19 or later.
 
 ```elixir
 def deps do
   [
-    {:agent_session_manager, "~> 0.17.11"}
+    {:agent_session_manager, "~> 0.18.0"}
   ]
 end
 ```
@@ -82,7 +82,7 @@ always present in ASM, but they activate only when the matching optional
 provider SDK dependency is installed.
 
 Add the matching optional provider SDK when you need its SDK lane or native
-extension. These releases resolve alongside ASM 0.17.11 on Core 0.11:
+extension. These releases resolve alongside ASM 0.18.0 on Core 0.12:
 
 - `{:codex_sdk, "~> 0.23.0", optional: true}` for GPT-6.3 Astra and `:persistent` reasoning
 - `{:claude_agent_sdk, "~> 0.21.3", optional: true}` for Claude control-protocol
@@ -92,8 +92,8 @@ extension. These releases resolve alongside ASM 0.17.11 on Core 0.11:
   common ASM provider surface and SDK runtime kit; it does not register a
   separate `ASM.Extensions.ProviderSDK.Antigravity` namespace.
 
-Amp SDK 0.9.2, and Cursor CLI SDK 0.4.1
-require Core 0.9. Use ASM's core lane for those providers with this release.
+Amp SDK 0.9.2 requires Core 0.9. Cursor CLI SDK 0.5.0 requires Core 0.12.
+Use ASM's core lane for Amp with this release.
 
 Declaring the optional dependency is the only client-side activation step. No
 extra ASM wiring is required. ASM always keeps the common surface available

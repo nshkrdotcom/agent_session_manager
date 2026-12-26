@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Hex packaging still declares the Hex requirement.
 - Accept Grok-slot `:reasoning_effort` and carry the resolved effort through
   the model payload to the Grok CLI.
+- Resume `:grok` through exact ASM continuation on `--resume`, accept Grok
+  `:output_schema`, and forward headless tool and turn controls on both
+  lanes.
 - Point the `:grok` provider display name, example CLI command, and install
   docs at the Grok CLI.
 - Refresh the lockfile, including `earmark_parser` 1.4.49.

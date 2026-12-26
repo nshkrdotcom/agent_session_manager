@@ -184,7 +184,12 @@ defmodule ASM.ProviderBackend.Core do
   # Fail closed rather than continuing without it. A caller that asked to
   # resume a specific thread and silently got a fresh one is the failure this
   # replaces, and it is not improved by being quiet.
-  @continuation_options %{claude: :resume, codex: :resume, antigravity: :conversation}
+  @continuation_options %{
+    claude: :resume,
+    codex: :resume,
+    grok: :resume,
+    antigravity: :conversation
+  }
 
   defp put_continuation_opts(%Provider{name: name}, config, provider_opts)
        when is_map_key(@continuation_options, name) do

@@ -124,6 +124,24 @@ defmodule ASM.ProviderBackend.CoreTest do
     assert :command in error.cause.keys
   end
 
+  test "Grok exact continuation reaches its resume option" do
+    config = %{
+      provider: Provider.resolve!(:grok),
+      prompt: "continue",
+      provider_opts: [model: "grok-4.7"],
+      continuation: %{strategy: :exact, provider_session_id: "grok-session-1"},
+      execution_config: %Execution.Config{
+        execution_mode: :local,
+        transport_call_timeout_ms: 5_000,
+        execution_environment: %Environment{}
+      }
+    }
+
+    assert {:ok, opts} = Core.runtime_session_opts(config)
+    assert opts[:resume] == "grok-session-1"
+    refute Keyword.has_key?(opts, :conversation)
+  end
+
   test "Antigravity exact continuation reaches its conversation option" do
     config = %{
       provider: Provider.resolve!(:antigravity),

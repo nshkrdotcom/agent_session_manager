@@ -25,6 +25,11 @@ defmodule ASM.Options.Grok do
         type: {:custom, ASM.Options, :validate_passthrough_list, [:headers]},
         default: []
       ],
+      max_turns: [type: {:or, [:pos_integer, nil]}, default: nil],
+      tools: [type: {:list, :string}, default: []],
+      disallowed_tools: [type: {:list, :string}, default: []],
+      allow: [type: {:list, :string}, default: []],
+      deny: [type: {:list, :string}, default: []],
       # Allow a Grok model newer than the shared registry to pass through
       # to the CLI `--model` (default false = require a registered model).
       allow_unknown_model: [type: :boolean, default: false]

@@ -22,7 +22,12 @@ defmodule ASM.Options.GrokTest do
                  worktree_base: "main",
                  skip_worktree_setup: true,
                  plugin_dirs: ["/plugins/a", "/plugins/b"],
-                 headers: [{"X-Trace", "trace-1"}]
+                 headers: [{"X-Trace", "trace-1"}],
+                 max_turns: 2,
+                 tools: ["read_file", "grep"],
+                 disallowed_tools: ["web_search"],
+                 allow: ["Bash(echo*)"],
+                 deny: ["Bash(rm*)"]
                ],
                @schema
              )
@@ -39,6 +44,11 @@ defmodule ASM.Options.GrokTest do
     assert validated[:skip_worktree_setup] == true
     assert validated[:plugin_dirs] == ["/plugins/a", "/plugins/b"]
     assert validated[:headers] == [{"X-Trace", "trace-1"}]
+    assert validated[:max_turns] == 2
+    assert validated[:tools] == ["read_file", "grep"]
+    assert validated[:disallowed_tools] == ["web_search"]
+    assert validated[:allow] == ["Bash(echo*)"]
+    assert validated[:deny] == ["Bash(rm*)"]
     assert {:ok, ^validated} = ProviderOptionsSchema.validate(validated)
   end
 

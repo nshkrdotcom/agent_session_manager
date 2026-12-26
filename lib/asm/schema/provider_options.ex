@@ -127,7 +127,12 @@ defmodule ASM.Schema.ProviderOptions do
     worktree_base: Conventions.optional_trimmed_string(),
     skip_worktree_setup: Zoi.boolean(),
     plugin_dirs: Zoi.array(Conventions.trimmed_string() |> Zoi.min(1)),
-    headers: Zoi.array(Conventions.optional_any())
+    headers: Zoi.array(Conventions.optional_any()),
+    max_turns: Zoi.optional(Zoi.nullish(Zoi.integer() |> Zoi.min(1))),
+    tools: Zoi.array(Conventions.trimmed_string() |> Zoi.min(1)),
+    disallowed_tools: Zoi.array(Conventions.trimmed_string() |> Zoi.min(1)),
+    allow: Zoi.array(Conventions.trimmed_string() |> Zoi.min(1)),
+    deny: Zoi.array(Conventions.trimmed_string() |> Zoi.min(1))
   }
 
   @spec validate(keyword() | map()) ::

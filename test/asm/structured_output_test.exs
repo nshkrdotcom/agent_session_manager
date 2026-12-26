@@ -31,15 +31,24 @@ defmodule ASM.StructuredOutputTest do
       assert ProviderFeatures.supports_common_feature?(:codex, :structured_output)
     end
 
-    test "grok and amp report structured output as unsupported" do
-      for provider <- [:grok, :amp] do
-        manifest = ProviderFeatures.common_feature!(provider, :structured_output)
+    test "grok declares inline JSON as its wire form" do
+      manifest = ProviderFeatures.common_feature!(:grok, :structured_output)
 
-        assert manifest.supported? == false
-        assert manifest.compatibility == nil
-        assert manifest.notes != []
-        refute ProviderFeatures.supports_common_feature?(provider, :structured_output)
-      end
+      assert manifest.supported? == true
+      assert manifest.common_surface == true
+      assert manifest.common_opts == [:output_schema]
+      assert manifest.compatibility.wire_form == :inline_json
+      assert manifest.compatibility.cli_flag == "--json-schema"
+      assert ProviderFeatures.supports_common_feature?(:grok, :structured_output)
+    end
+
+    test "amp reports structured output as unsupported" do
+      manifest = ProviderFeatures.common_feature!(:amp, :structured_output)
+
+      assert manifest.supported? == false
+      assert manifest.compatibility == nil
+      assert manifest.notes != []
+      refute ProviderFeatures.supports_common_feature?(:amp, :structured_output)
     end
   end
 
@@ -76,20 +85,14 @@ defmodule ASM.StructuredOutputTest do
       assert Keyword.fetch!(validated, :output_schema) == @schema
     end
 
-    test "grok is refused with a typed capability error, not a schema shape error" do
-      assert {:error, %Error{} = error} =
+    test "grok accepts output_schema" do
+      assert {:ok, validated} =
                Options.validate(
                  [provider: :grok, output_schema: @schema],
                  Options.Grok.schema()
                )
 
-      assert error.kind == :config_invalid
-      assert error.domain == :config
-      assert error.message =~ ":grok"
-      assert error.message =~ ":output_schema"
-      assert error.message =~ ":structured_output"
-      refute error.message =~ "unknown options"
-      refute match?(%NimbleOptions.ValidationError{}, error.cause)
+      assert Keyword.fetch!(validated, :output_schema) == @schema
     end
 
     test "amp is refused with a typed capability error" do

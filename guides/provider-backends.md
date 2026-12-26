@@ -323,6 +323,13 @@ Relevant Grok provider fields:
 - `:skip_worktree_setup`
 - `:plugin_dirs`
 - `:headers`
+- `:output_schema`
+- `:max_turns`
+- `:tools`
+- `:disallowed_tools`
+- `:allow`
+- `:deny`
+- exact continuation through `--resume`
 
 ASM common `:cwd` is the only workspace placement key. The Grok core profile
 and SDK both render it as Grok `--cwd <cwd>` while also using it as the

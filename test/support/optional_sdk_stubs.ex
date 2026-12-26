@@ -773,6 +773,12 @@ unless Code.ensure_loaded?(GrokCliSdk.Options) do
               skip_worktree_setup: false,
               plugin_dirs: [],
               headers: [],
+              output_schema: nil,
+              max_turns: nil,
+              tools: [],
+              disallowed_tools: [],
+              allow: [],
+              deny: [],
               timeout_ms: 300_000,
               max_stderr_buffer_bytes: 262_144,
               env: %{}

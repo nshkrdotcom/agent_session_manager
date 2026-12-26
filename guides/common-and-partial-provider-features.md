@@ -241,7 +241,7 @@ iex> ASM.ProviderFeatures.common_feature!(:claude, :structured_output)
 }
 
 iex> ASM.ProviderFeatures.supports_common_feature?(:grok, :structured_output)
-false
+true
 ```
 
 The ASM-facing option is `:output_schema`, a JSON Schema map.
@@ -250,11 +250,11 @@ Supported today:
 
 - Claude
 - Codex
+- Grok
 - Antigravity
 
 Not supported today:
 
-- Grok
 - Amp
 
 Each profile renders the schema for its CLI.
@@ -263,6 +263,7 @@ Each profile renders the schema for its CLI.
 | -------- | ------------------------- | ---------------- | ----------------------------- |
 | Antigravity | `:inline_json` | `--json-schema` | inline JSON with stream-json output |
 | Claude   | `:inline_json`            | `--json-schema`  | inline JSON on argv           |
+| Grok     | `:inline_json`            | `--json-schema`  | inline JSON on argv           |
 | Codex    | `:file_path`              | `--output-schema` | a temporary file, path on argv |
 
 `codex exec` types `--output-schema` as a path and exits non-zero when it
@@ -277,7 +278,7 @@ provider, the option, and the missing capability. It never silently drops the
 schema and returns unconstrained prose:
 
 ```elixir
-iex> ASM.query(:grok, "Summarize", output_schema: %{"type" => "object"})
+iex> ASM.query(:amp, "Summarize", output_schema: %{"type" => "object"})
 {:error, %ASM.Error{kind: :config_invalid, domain: :config}}
 ```
 

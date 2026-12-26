@@ -951,7 +951,13 @@ defmodule ASM.ProviderBackend.SDKTest do
         permission_mode: :bypass,
         provider_permission_mode: :bypass,
         approve_mcps: true,
-        plugin_dirs: ["plugins/grok"]
+        plugin_dirs: ["plugins/grok"],
+        output_schema: %{"type" => "object"},
+        max_turns: 2,
+        tools: ["read_file"],
+        disallowed_tools: ["web_search"],
+        allow: ["Bash(echo*)"],
+        deny: ["Bash(rm*)"]
       ],
       metadata: %{test_pid: self()}
     }
@@ -979,6 +985,12 @@ defmodule ASM.ProviderBackend.SDKTest do
     assert options.model_payload.reasoning == "low"
     assert options.approve_mcps == true
     assert options.plugin_dirs == ["plugins/grok"]
+    assert options.output_schema == %{"type" => "object"}
+    assert options.max_turns == 2
+    assert options.tools == ["read_file"]
+    assert options.disallowed_tools == ["web_search"]
+    assert options.allow == ["Bash(echo*)"]
+    assert options.deny == ["Bash(rm*)"]
     assert options.resume == "grok-session-123"
     assert Keyword.fetch!(start_opts, :prompt) == "hello"
 

@@ -975,7 +975,7 @@ accepted by every provider schema, but gated on a per-provider capability, so
 an unsupported provider fails with a typed capability error instead of quietly
 ignoring the request.
 
-- `output_schema` is gated on `:structured_output` (Claude, Codex and Antigravity today)
+- `output_schema` is gated on `:structured_output` (Claude, Codex, Grok and Antigravity today)
 - the `ollama*` options are gated on `:ollama` (Claude, Codex and Antigravity today)
 - `completion_only` is gated on `:completion_only` (Claude, Codex and Antigravity today).
   Every provider schema accepts the option shape so unsupported providers fail

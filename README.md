@@ -35,6 +35,29 @@ Gemini model endpoints; it is not an ASM CLI provider.
 - `guides/common-and-partial-provider-features.md` - normalized permission terms and partial common features such as Ollama
 - `guides/event-model-and-result-projection.md` - stream projection and reducers
 - `examples/README.md` - live and offline proof entrypoints
+- [Security and governance](#security-and-governance) - security policy, threat
+  model, maintainer responsibilities, and planned security work
+
+## Security And Governance
+
+ASM coordinates provider execution, approvals, and session lifecycle; it is not
+a standalone sandbox. Effective isolation and preventive authorization depend
+on the selected provider, execution lane, execution surface, and host
+configuration. The ASM `allowed_tools` policy observes provider tool-use
+events and must not be treated as a universal pre-execution authorization
+boundary.
+
+- [Security Policy](SECURITY.md) - supported versions and private vulnerability
+  reporting.
+- [Threat Model](THREAT_MODEL.md) - assets, trust boundaries, documented
+  controls, and residual risks.
+- [Governance](GOVERNANCE.md) - maintainer responsibilities, contribution process,
+  and security decision-making.
+- [Security Roadmap](SECURITY_ROADMAP.md) - prioritized security work and
+  verification milestones; planned work is not a claim of implemented controls.
+
+Report suspected vulnerabilities privately using the security policy, not in
+public issues or pull requests.
 
 ## Why ASM
 

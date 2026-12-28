@@ -125,7 +125,11 @@ defmodule AgentSessionManager.MixProject do
       name: "agent_session_manager",
       description: description(),
       files:
-        ~w(lib assets mix.exs README.md CHANGELOG.md LICENSE guides examples/README.md examples/live_antigravity_schema.exs),
+        ~w(
+          lib assets mix.exs README.md CHANGELOG.md LICENSE
+          SECURITY.md THREAT_MODEL.md GOVERNANCE.md SECURITY_ROADMAP.md
+          guides examples/README.md examples/live_antigravity_schema.exs
+        ),
       licenses: ["MIT"],
       maintainers: ["nshkrdotcom"],
       links: %{
@@ -133,7 +137,9 @@ defmodule AgentSessionManager.MixProject do
         "Hex" => @homepage_url,
         "HexDocs" => @docs_url,
         "Changelog" => "#{@source_url}/blob/main/CHANGELOG.md",
-        "License" => "#{@source_url}/blob/main/LICENSE"
+        "License" => "#{@source_url}/blob/main/LICENSE",
+        "Security Policy" => "#{@source_url}/blob/main/SECURITY.md",
+        "Security Advisories" => "#{@source_url}/security/advisories"
       }
     ]
   end
@@ -171,6 +177,10 @@ defmodule AgentSessionManager.MixProject do
   defp extras do
     [
       "README.md": [title: "Overview", filename: "overview"],
+      "SECURITY.md": [title: "Security Policy"],
+      "THREAT_MODEL.md": [title: "Threat Model"],
+      "GOVERNANCE.md": [title: "Governance"],
+      "SECURITY_ROADMAP.md": [title: "Security Roadmap"],
       "guides/execution-plane-alignment.md": [title: "Execution Plane Alignment"],
       "guides/lane-selection.md": [title: "Lane Selection"],
       "guides/provider-backends.md": [title: "Provider Backends"],
@@ -194,6 +204,12 @@ defmodule AgentSessionManager.MixProject do
   defp groups_for_extras do
     [
       "Project Overview": ["README.md"],
+      "Security & Governance": [
+        "SECURITY.md",
+        "THREAT_MODEL.md",
+        "GOVERNANCE.md",
+        "SECURITY_ROADMAP.md"
+      ],
       Foundations: [
         "guides/execution-plane-alignment.md",
         "guides/lane-selection.md",
